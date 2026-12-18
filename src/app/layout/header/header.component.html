@@ -1,0 +1,21 @@
+<ion-header class="app-header no-print">
+  <ion-toolbar>
+    <div class="brand-lockup" slot="start">
+      <img src="assets/peaceprintslogo.png" alt="PeacePrint's logo" class="toolbar-logo">
+      <div class="brand-copy">
+        <span class="brand-name peace-prints-wordmark">PeacePrint's <span aria-hidden="true">✿</span></span>
+        <span class="brand-caption">{{ generated ? 'Invoice preview' : 'Your little print studio' }}</span>
+      </div>
+    </div>
+    <ion-buttons slot="end">
+      <span class="header-status">
+        <span class="header-status-dot" aria-hidden="true"></span>
+        {{ sectionName + ' is ready' }}
+      </span>
+      <ion-button class="logout-button" fill="clear" (click)="logout.emit()" aria-label="Log out">
+        <ion-icon name="log-out-outline" slot="start"></ion-icon>
+        <span>Log out</span>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>

@@ -1,0 +1,60 @@
+<section class="workspace-section" *ngIf="workspace.activeSection() === 'quotationList'">
+        <div class="section-heading">
+          <span>Quotations</span>
+          <h2>Saved client quotations</h2>
+        </div>
+        <div class="saved-table-card" *ngIf="workspace.savedQuotations().length; else noQuotations">
+          <div class="invoice-list-tools">
+            <label>Search quotations<input type="search" [ngModel]="workspace.quotationSearch" [ngModelOptions]="{standalone: true}" (ngModelChange)="workspace.updateQuotationSearch($event)" placeholder="Quotation, customer, or phone"></label>
+            <label>Sort by<select [ngModel]="workspace.quotationSortBy" [ngModelOptions]="{standalone: true}" (ngModelChange)="workspace.updateQuotationSort($event)">
+              <option value="date">Date</option><option value="quotation">Quotation number</option><option value="customer">Customer</option><option value="total">Total</option>
+            </select></label>
+            <ion-button type="button" fill="outline" size="small" (click)="workspace.toggleQuotationSortDirection()">{{ workspace.quotationSortDirection === 'asc' ? 'Ascending' : 'Descending' }}</ion-button>
+          </div>
+          <div class="saved-table-wrap">
+            <table class="saved-table">
+              <thead>
+                <tr>
+                  <th>S.No</th>
+                  <th>Quotation No</th>
+                  <th>Customer</th>
+                  <th>Date</th>
+                  <th>Items</th>
+                  <th>Total</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let quotation of workspace.pagedQuotations(); let i = index; trackBy: workspace.trackByRecordId">
+                  <td>{{ workspace.quotationListPageIndex() * workspace.savedListPageSize + i + 1 }}</td>
+                  <td>{{ quotation.data.orderNumber }}</td>
+                  <td><strong>{{ quotation.data.customerName }}</strong></td>
+                  <td>{{ workspace.formatDate(quotation.data.orderDate) }}</td>
+                  <td>{{ quotation.itemCount }}</td>
+                  <td>{{ quotation.totals.netTotal | currency:'INR':'symbol':'1.2-2' }}</td>
+                  <td>
+                    <div class="table-actions">
+                      <ion-button *ngIf="workspace.userRole === 'admin' || workspace.hasSalesSection('print')" type="button" size="small" fill="outline" (click)="workspace.openQuotation(quotation)">Open</ion-button>
+                      <ion-button type="button" size="small" fill="outline" (click)="workspace.editSavedQuotation(quotation)">Edit</ion-button>
+                      <ion-button *ngIf="workspace.userRole === 'admin' || workspace.hasSalesSection('invoiceCreation')" type="button" size="small" fill="outline" (click)="workspace.continueQuotationToOrder(quotation)">Continue to Order</ion-button>
+                      <ion-button *ngIf="workspace.userRole === 'admin' || workspace.hasSalesSection('print')" type="button" size="small" (click)="workspace.downloadSavedQuotation(quotation)" [disabled]="workspace.isExporting()">Download</ion-button>
+                    </div>
+                  </td>
+                </tr>
+                <tr *ngIf="workspace.filteredQuotations().length === 0"><td colspan="7" class="invoice-no-results">No quotations match your search.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-pagination">
+            <span>Showing {{ workspace.quotationListStart() }}-{{ workspace.quotationListEnd() }} of {{ workspace.filteredQuotations().length }}</span>
+            <div>
+              <ion-button type="button" size="small" fill="outline" (click)="workspace.previousQuotationPage()" [disabled]="workspace.quotationListPageIndex() === 0">Previous</ion-button>
+              <strong>Page {{ workspace.quotationListPageIndex() + 1 }} of {{ workspace.quotationListPageCount() }}</strong>
+              <ion-button type="button" size="small" fill="outline" (click)="workspace.nextQuotationPage()" [disabled]="workspace.quotationListPageIndex() + 1 >= workspace.quotationListPageCount()">Next</ion-button>
+            </div>
+          </div>
+        </div>
+        <ng-template #noQuotations>
+          <div class="empty-state">No quotations yet. Create one from Create Quotation.</div>
+        </ng-template>
+      </section>

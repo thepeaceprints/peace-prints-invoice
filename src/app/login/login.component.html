@@ -1,0 +1,83 @@
+<section class="login-page">
+  <div class="brand-backdrop" aria-hidden="true">
+    <img [src]="logoPath" alt="">
+  </div>
+
+  <div class="product-bg" aria-hidden="true">
+    <img class="product-img dtf-roll-img" src="assets/dtf-roll-bg.svg" alt="">
+    <img class="product-img hoodie-img" src="assets/hoodie-bg.svg" alt="">
+    <img class="product-img tshirt-img" src="assets/tshirt-bg.svg" alt="">
+    <img class="product-img hat-img" src="assets/hat-bg.svg" alt="">
+  </div>
+
+  <main class="login-shell">
+    <section class="login-visual">
+      <img class="login-logo" [src]="logoPath" alt="PeacePrint's logo">
+      <div class="login-brand">
+        <span class="peace-prints-wordmark">PeacePrint's Studio</span>
+        <h1>Invoice control for custom print orders.</h1>
+      </div>
+      <div class="login-tags">
+        <span>DTF</span>
+        <span>Rolls</span>
+        <span>Hoodies</span>
+        <span>Hats</span>
+        <span>Tees</span>
+      </div>
+    </section>
+
+    <form class="login-card" [formGroup]="loginForm" (ngSubmit)="login()">
+      <div class="login-card-header">
+        <ion-icon name="shirt-outline" aria-hidden="true"></ion-icon>
+        <div>
+          <span>Staff Access</span>
+          <h2>Sign in</h2>
+        </div>
+      </div>
+
+      <ion-item class="login-field">
+        <ion-icon name="shirt-outline" slot="start" aria-hidden="true"></ion-icon>
+        <ion-select label="Login As" labelPlacement="floating" formControlName="role" interface="popover">
+          <ion-select-option *ngFor="let role of roles" [value]="role.toLowerCase()">{{ role }}</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-item class="login-field">
+        <ion-icon name="person-outline" slot="start" aria-hidden="true"></ion-icon>
+        <ion-input label="Email or username" labelPlacement="floating" formControlName="userId" autocomplete="username"></ion-input>
+      </ion-item>
+
+      <ion-item class="login-field">
+        <ion-icon name="lock-closed-outline" slot="start" aria-hidden="true"></ion-icon>
+        <ion-input
+          label="Password"
+          labelPlacement="floating"
+          [type]="showPassword() ? 'text' : 'password'"
+          formControlName="password"
+          autocomplete="current-password">
+        </ion-input>
+        <ion-button
+          class="password-toggle"
+          type="button"
+          fill="clear"
+          slot="end"
+          [title]="showPassword() ? 'Hide password' : 'Show password'"
+          (click)="togglePasswordVisibility()">
+          <ion-icon [name]="showPassword() ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+        </ion-button>
+      </ion-item>
+
+      <p class="login-error" *ngIf="loginError()">{{ loginError() }}</p>
+
+      <ion-button type="submit" expand="block" class="login-button">
+        <ion-icon name="log-in-outline" slot="start"></ion-icon>
+        Login
+      </ion-button>
+
+      <div class="login-id">
+        <ion-icon name="mail-outline" aria-hidden="true"></ion-icon>
+        <span>thepeaceprints&#64;gmail.com</span>
+      </div>
+    </form>
+  </main>
+</section>

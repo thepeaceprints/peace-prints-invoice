@@ -1,0 +1,11 @@
+<section class="user-section-permissions" aria-label="Workspace permissions">
+  <h5>Workspace permissions</h5>
+  <ion-item *ngFor="let option of options" lines="none">
+    <ion-checkbox
+      slot="start"
+      [checked]="isEnabled(option.section)"
+      (ionChange)="updatePermission(option.section, $event.detail.checked)">
+    </ion-checkbox>
+    <ion-label>{{ option.label }}</ion-label>
+  </ion-item>
+</section>

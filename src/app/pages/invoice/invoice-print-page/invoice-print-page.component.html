@@ -1,0 +1,366 @@
+<section class="workspace-section" *ngIf="workspace.activeSection() === 'print' && !workspace.generated()">
+  <div class="section-heading">
+    <span>Print / Download</span>
+    <h2>Create an invoice to unlock print and download</h2>
+  </div>
+  <div class="empty-state">Complete an order and create the invoice first.</div>
+</section>
+
+<app-quotation-page [workspace]="workspace"></app-quotation-page>
+
+<section class="preview-shell" *ngIf="workspace.generated()">
+  <div class="preview-actions no-print">
+    <ion-button fill="outline" (click)="workspace.editInvoice()">
+      <ion-icon name="arrow-back-outline" slot="start"></ion-icon>
+      Back
+    </ion-button>
+    <ion-button fill="outline" (click)="workspace.printPage('invoice')">
+      <ion-icon name="print-outline" slot="start"></ion-icon>
+      Print Page 1
+    </ion-button>
+    <ion-button fill="outline" (click)="workspace.printPage('policy')">
+      <ion-icon name="print-outline" slot="start"></ion-icon>
+      Print Page 2
+    </ion-button>
+    <ion-button fill="outline" (click)="workspace.printPage('label')">
+      <ion-icon name="print-outline" slot="start"></ion-icon>
+      Print 4×6 Label
+    </ion-button>
+    <ion-button fill="outline" (click)="workspace.printPage('barcode')">
+      <ion-icon name="print-outline" slot="start"></ion-icon>
+      Print 2×1 Barcode
+    </ion-button>
+    <ion-button (click)="workspace.downloadPdf()" [disabled]="workspace.isExporting()">
+      <ion-icon name="download-outline" slot="start"></ion-icon>
+      {{ workspace.isExporting() ? 'Exporting...' : 'Download PDF' }}
+    </ion-button>
+  </div>
+
+  <article #invoicePaper class="invoice-paper invoice-front print-page" [class.gst-registration-disabled]="workspace.business.gstin === 'Not Registered'">
+    <div class="print-timestamp">{{ workspace.formatPrintDateTime() }}</div>
+
+    <header class="invoice-top">
+      <img class="brand-logo" [src]="workspace.logoPath" alt="PeacePrint's logo">
+      <h1 class="peace-prints-wordmark">PeacePrint's</h1>
+      <span>CUSTOM PRINTING &amp; PERSONALIZED PRODUCTS</span>
+      <p>Karnataka, India | State Code : 29 | Ph: 7892866463 | Email: thepeaceprints&#64;gmail.com |  UDYAM-KR-03-0583853</p>
+      <p class="product-range">MUGS &#8226; CAPS &#8226; COLLAR T-SHIRTS &#8226; ROUND-NECK TEES &#8226; OVERSIZED T-SHIRTS &#8226; HOODIES &#8226; AND MORE</p>
+    </header>
+
+    <h2 class="tax-heading invoice-title">INVOICE</h2>
+
+    <section class="invoice-meta-grid">
+      <div class="meta-box">
+        <h3>Shipping Address</h3>
+        <p><strong>{{ workspace.invoiceForm.controls.customerName.value }}</strong></p>
+        <p class="customer-full-address"><strong>Full Address:</strong> {{ workspace.invoiceForm.controls.address.value }}</p>
+        <p *ngIf="workspace.customerArea()"><strong>Area / Locality:</strong> {{ workspace.customerArea() }}</p>
+      <p><strong>City:</strong> {{ workspace.customerCity() }}</p>
+        <p><strong>State:</strong> {{ workspace.invoiceForm.controls.state.value }}</p>
+        <p><strong>PIN Code:</strong> {{ workspace.invoiceForm.controls.pincode.value }}</p>
+        <p><strong>Mobile Number:</strong> {{ workspace.invoiceForm.controls.mobileNumber.value }}</p>
+      </div>
+      <div class="meta-box sold-by-box">
+        <h3>{{ workspace.business.soldByLabel }}</h3>
+        <p class="sold-by-name">{{ workspace.business.invoiceDisplayName }}</p>
+        <p class="sold-by-tagline">{{ workspace.business.invoiceTagline }}</p>
+        <p class="sold-by-udyam"><strong>{{ workspace.business.udyamLabel }}</strong> {{ workspace.business.udyamRegistrationNumber }}</p>
+        <p *ngFor="let line of workspace.business.invoiceAddressLines">{{ line }}</p>
+        <p><strong>{{ workspace.business.stateCodeLabel }}</strong> {{ workspace.business.stateCode }}</p>
+        <p><strong>{{ workspace.business.gstinLabel }}</strong> {{ workspace.business.gstin }}</p>
+        <p><strong>{{ workspace.business.phoneLabel }}</strong> {{ workspace.business.phone }}</p>
+        <p><strong>{{ workspace.business.emailLabel }}</strong> {{ workspace.business.email }}</p>
+      </div>
+      <div class="meta-box details-box">
+        <h3>Invoice Details</h3>
+        <p><span>Invoice No.</span><strong>{{ workspace.invoiceForm.controls.invoiceNumber.value }}</strong></p>
+        <p><span>Invoice Date</span><strong>{{ workspace.formatDate(workspace.invoiceForm.controls.invoiceDate.value) }}</strong></p>
+        <p><span>Order No.</span><strong>{{ workspace.invoiceForm.controls.orderNumber.value }}</strong></p>
+        <p><span>Order Date</span><strong>{{ workspace.formatDate(workspace.invoiceForm.controls.orderDate.value) }}</strong></p>
+        <p><span>Sales Channel</span><strong>{{ workspace.invoiceForm.controls.channel.value }}</strong></p>
+        <p><span>Payment Mode</span><strong>{{ workspace.invoiceForm.controls.paymentMethod.value }}</strong></p>
+        <p><span>AWB Number</span><strong>{{ workspace.invoiceForm.controls.awbNumber.value || '-' }}</strong></p>
+        <p><span>Total Quantity</span><strong>{{ workspace.totalQuantity() }}</strong></p>
+        <ng-container *ngFor="let row of workspace.products.controls">
+          <p *ngIf="row.controls.garmentSource.value === 'customer'"><span>Customer Supplied</span></p>
+        </ng-container>
+      </div>
+    </section>
+
+    <section class="table-wrap">
+      <table class="invoice-table">
+        <thead>
+          <tr>
+            <th>S.NO</th>
+            <th>PRODUCT NAME</th>
+            <th class="gst-registration-disabled-field">HSN</th>
+            <th>QTY</th>
+            <th>UNIT PRICE</th>
+            <th>DISCOUNT</th>
+            <th class="gst-registration-disabled-field">TAXABLE VALUE</th>
+            <th class="gst-registration-disabled-field">SGST</th>
+            <th class="gst-registration-disabled-field">CGST</th>
+            <th class="gst-registration-disabled-field">IGST</th>
+            <th>TOTAL</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let row of workspace.products.controls; let i = index; trackBy: workspace.trackByIndex">
+            <td>{{ i + 1 }}</td>
+            <td class="product-cell">
+              <strong>{{ workspace.invoiceProductDisplayName(row) }}</strong>
+              <span>{{ workspace.productCode(row) }}</span>
+            </td>
+            <td class="gst-registration-disabled-field">6109</td>
+            <td>{{ row.controls.quantity.value }}</td>
+            <td>{{ row.controls.unitPrice.value | currency:'INR':'symbol':'1.2-2' }}</td>
+            <td>{{ workspace.rowTotals(row).discountPercent | number:'1.2-2' }}% ({{ workspace.rowTotals(row).discountAmount | currency:'INR':'symbol':'1.2-2' }})</td>
+            <td class="gst-registration-disabled-field">{{ workspace.rowTotals(row).taxableValue | currency:'INR':'symbol':'1.2-2' }}</td>
+            <td class="gst-registration-disabled-field">{{ workspace.rowTotals(row).sgst | currency:'INR':'symbol':'1.2-2' }}</td>
+            <td class="gst-registration-disabled-field">{{ workspace.rowTotals(row).cgst | currency:'INR':'symbol':'1.2-2' }}</td>
+            <td class="gst-registration-disabled-field">{{ workspace.rowTotals(row).igst | currency:'INR':'symbol':'1.2-2' }}</td>
+            <td>{{ workspace.rowTotals(row).total | currency:'INR':'symbol':'1.2-2' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="invoice-bottom">
+      <div class="signature-wrap">
+        <div class="signature-box">
+          <p class="peace-prints-wordmark">PeacePrint's</p>
+          <div class="signature-space">
+            <img *ngIf="workspace.firstProductImage()" class="signature-product-photo" [src]="workspace.firstProductImage()" alt="Product photo" />
+            <img *ngIf="workspace.firstProductBackImage()" class="signature-product-photo" [src]="workspace.firstProductBackImage()" alt="Product back side photo" />
+            <img class="owner-signature-image" [src]="workspace.signatureImage" alt="Puneeth Gowda signature" />
+            <strong>Thank you for your order</strong>
+            <span>We appreciate your support.</span>
+          </div>
+          <div class="signature-authorized">
+            <strong>Owner / Authorized Signatory</strong>
+            <svg #invoiceBarcode class="signature-barcode" role="img" [attr.aria-label]="'Code 128 barcode for order ' + workspace.invoiceForm.controls.orderNumber.value"></svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="totals-box">
+        <p class="gst-registration-disabled-field"><span>Taxable Value</span><strong>{{ workspace.invoiceTotals().taxableValue | currency:'INR':'symbol':'1.2-2' }}</strong></p>
+        <p class="gst-registration-disabled-field"><span>SGST</span><strong>{{ workspace.invoiceTotals().sgst | currency:'INR':'symbol':'1.2-2' }}</strong></p>
+        <p class="gst-registration-disabled-field"><span>CGST</span><strong>{{ workspace.invoiceTotals().cgst | currency:'INR':'symbol':'1.2-2' }}</strong></p>
+        <p class="gst-registration-disabled-field"><span>IGST</span><strong>{{ workspace.invoiceTotals().igst | currency:'INR':'symbol':'1.2-2' }}</strong></p>
+        <p><span>Discount</span><strong>{{ workspace.invoiceTotals().discountPercent | number:'1.2-2' }}% ({{ workspace.invoiceTotals().discountAmount | currency:'INR':'symbol':'1.2-2' }})</strong></p>
+        <p><span>Total Quantity</span><strong>{{ workspace.totalQuantity() }}</strong></p>
+        <p><span>Advance Paid</span><strong>{{ workspace.invoiceTotals().advancePayment | currency:'INR':'symbol':'1.2-2' }}</strong></p>
+        <p class="net-total"><span>NET TOTAL</span><strong>{{ workspace.invoiceTotals().netTotal | currency:'INR':'symbol':'1.2-2' }}</strong></p>
+        <p *ngIf="workspace.invoiceTotals().balancePayment > 0"><span>Balance Due</span><strong>{{ workspace.invoiceTotals().balancePayment | currency:'INR':'symbol':'1.2-2' }}</strong></p>
+        <p class="payment-pending" [class.payment-paid]="workspace.invoiceTotals().balancePayment <= 0"><span>Payment Status</span><strong>{{ workspace.invoiceTotals().balancePayment > 0 ? 'Pending' : 'Paid' }}</strong></p>
+      </div>
+    </section>
+
+    <section class="amount-words">
+      <strong>Amount in words:</strong>
+      <span>{{ workspace.amountInWords() | titlecase }}</span>
+    </section>
+
+    <footer class="invoice-footer">
+      <p class="follow-note">
+        Follow our Instagram page
+        <b class="instagram-id"><ion-icon name="logo-instagram" aria-hidden="true"></ion-icon>&#64;thepeaceprints</b>
+        for more details and offers. T&amp;C apply. Turn the page for washing care and return policy.
+      </p>
+      <span>Page 1 of 2</span>
+    </footer>
+  </article>
+
+  <article #policyPaper class="invoice-paper policy-paper print-page">
+    <div class="print-timestamp">{{ workspace.formatPrintDateTime() }}</div>
+
+    <header class="policy-header">
+      <img class="policy-logo" [src]="workspace.logoPath" alt="PeacePrint's logo">
+      <div>
+        <h1 class="peace-prints-wordmark">PeacePrint's</h1>
+        <p>Washing Care, Delivery Terms, Exchange Policy and Privacy Policy</p>
+      </div>
+    </header>
+
+    <section class="policy-block">
+      <h2>Wash Care Instructions (DTF Print)</h2>
+      <table class="policy-table">
+        <tbody>
+          <tr><th>Wash</th><td>Wash inside out.</td></tr>
+          <tr><th>Method</th><td>Hand wash or gentle machine wash.</td></tr>
+          <tr><th>Detergent</th><td>Use mild detergent only.</td></tr>
+          <tr><th>Water</th><td>Wash in cold water.</td></tr>
+          <tr><th>Avoid</th><td>Do not bleach, do not scrub on print, and do not dry clean.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="policy-block">
+      <h2>Dry Care Instructions</h2>
+      <table class="policy-table">
+        <tbody>
+          <tr><th>Drying</th><td>Dry in shade only.</td></tr>
+          <tr><th>Tumble Dry</th><td>Do not tumble dry.</td></tr>
+          <tr><th>Print Area</th><td>Do not wring the print area.</td></tr>
+          <tr><th>Ironing</th><td>Do not iron directly on print. If ironing, turn inside out and use low heat.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="policy-block">
+      <h2>Peace Prints – Exchange Policy &amp; Terms &amp; Conditions</h2>
+      <p class="policy-intro">Thank you for choosing Peace Prints. Please read our exchange policy carefully before raising a request.</p>
+      <table class="policy-table policy-terms">
+        <tbody>
+          <tr>
+            <th>Size Exchange</th>
+            <td>Exchange is allowed only for size-related issues. The request must be raised within 24 hours of delivery.</td>
+          </tr>
+          <tr>
+            <th>Processing Time</th>
+            <td>The exchange process will take 10 working days from the date of receiving the returned product.</td>
+          </tr>
+          <tr>
+            <th>Quality Check (QC)</th>
+            <td>After receiving the product, it will go through a Quality Check. If the T-shirt is unused, unwashed, and in original condition, it will be approved for exchange. If the T-shirt is found to be in standard size as per our size chart, the exchange request will not be approved.</td>
+          </tr>
+          <tr>
+            <th>Not Eligible for Exchange</th>
+            <td>Used, washed, or damaged products are not eligible. Products without original packaging are not eligible. Custom-designed or printed items are not eligible unless there is a manufacturing defect.</td>
+          </tr>
+          <tr>
+            <th>Shipping</th>
+            <td>Customers may need to bear the shipping charges for exchange.</td>
+          </tr>
+          <tr>
+            <th>Important Note</th>
+            <td>Exchange is subject to stock availability. Only one-time exchange is allowed per order.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="policy-block delivery-policy-block">
+      <h2>Delivery Terms &amp; Conditions</h2>
+      <table class="policy-table policy-terms">
+        <tbody>
+          <tr><th>Free Delivery</th><td>Orders above &#8377;1,499 qualify for free delivery across India.</td></tr>
+          <tr><th>Standard Delivery</th><td>Standard delivery takes 3–5 working days.</td></tr>
+          <tr><th>Same-Day Delivery</th><td>Same-day delivery is available for an additional charge.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="policy-block">
+      <h2>Privacy Policy</h2>
+      <table class="policy-table policy-terms">
+        <tbody>
+          <tr>
+            <th>Customer Details</th>
+            <td>Customer name, mobile number, address, order details, and payment details are collected only for invoice generation, delivery support, order communication, and exchange handling.</td>
+          </tr>
+          <tr>
+            <th>Data Usage</th>
+            <td><span class="peace-prints-wordmark">PeacePrint's</span> does not sell or misuse customer information. Details are used only for business communication, invoice records, order updates, offers, and customer support.</td>
+          </tr>
+          <tr>
+            <th>Communication</th>
+            <td>Customers may receive order-related calls, messages, or emails from <span class="peace-prints-wordmark">PeacePrint's</span>. Promotional updates may be shared for offers and new products.</td>
+          </tr>
+          <tr>
+            <th>Data Safety</th>
+            <td>Invoice and customer details must be handled carefully by the customer and business team. Please do not share invoice copies publicly if they contain personal information.</td>
+          </tr>
+          <tr>
+            <th>Consent</th>
+            <td>By placing an order with <span class="peace-prints-wordmark">PeacePrint's</span>, the customer agrees to this privacy policy, exchange policy, and terms and conditions.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer class="policy-footer">
+      <p class="follow-note">
+        Follow our Instagram page
+        <b class="instagram-id"><ion-icon name="logo-instagram" aria-hidden="true"></ion-icon>&#64;thepeaceprints</b>
+        for more details and offers. T&amp;C apply. Thank you for choosing Peace Print's.
+      </p>
+      <span>Page 2 of 2</span>
+    </footer>
+  </article>
+
+  <article class="shipping-label print-page">
+    <div class="label-brand-frame" aria-hidden="true">
+      <div class="frame-brand frame-top peace-prints-wordmark">PeacePrint's • PeacePrint's • PeacePrint's • PeacePrint's • PeacePrint's • PeacePrint's • PeacePrint's • PeacePrint's •</div>
+      <div class="frame-brand frame-left peace-prints-wordmark">PeacePrint's • PeacePrint's • PeacePrint's • PeacePrint's • PeacePrint's • PeacePrint's • PeacePrint's • PeacePrint's • PeacePrint's • PeacePrint's • PeacePrint's • PeacePrint's •</div>
+      <div class="frame-brand frame-right peace-prints-wordmark">PeacePrint's • PeacePrint's • PeacePrint's • PeacePrint's • PeacePrint's • PeacePrint's • PeacePrint's • PeacePrint's • PeacePrint's • PeacePrint's • PeacePrint's • PeacePrint's •</div>
+      <div class="frame-brand frame-bottom peace-prints-wordmark">PeacePrint's • PeacePrint's • PeacePrint's • PeacePrint's • PeacePrint's • PeacePrint's • PeacePrint's • PeacePrint's •</div>
+    </div>
+    <header class="label-brand">
+      <img [src]="workspace.logoPath" alt="PeacePrint's logo">
+      <div class="label-brand-copy">
+          <strong class="peace-prints-wordmark">PeacePrint's</strong>
+        <span>ORDER DISPATCH</span>
+      </div>
+    </header>
+    <div class="label-ship-to">
+      <h2>SHIP TO</h2>
+      <strong class="label-name">{{ workspace.invoiceForm.controls.customerName.value }}</strong>
+      <p>{{ workspace.invoiceForm.controls.address.value }}</p>
+      <p>{{ workspace.customerCity() }}, {{ workspace.invoiceForm.controls.state.value }} &mdash; <b>PIN:</b> {{ workspace.invoiceForm.controls.pincode.value }}, India</p>
+      <strong class="label-phone">PHONE: {{ workspace.invoiceForm.controls.mobileNumber.value }}</strong>
+    </div>
+    <section class="label-shipping-details">
+      <p *ngIf="workspace.invoiceForm.controls.awbNumber.value"><b>AWB:</b> {{ workspace.invoiceForm.controls.awbNumber.value }}</p>
+      <p><b>Payment Mode:</b> {{ workspace.invoiceForm.controls.paymentMethod.value }}</p>
+      <p *ngIf="workspace.invoiceForm.controls.paymentMethod.value === 'COD'"><b>COD AMOUNT:</b> {{ workspace.invoiceTotals().netTotal | currency:'INR':'symbol':'1.2-2' }}</p>
+      <p *ngIf="workspace.invoiceForm.controls.paymentMethod.value !== 'COD'"><b>PREPAID STATUS:</b> {{ workspace.invoiceTotals().balancePayment > 0 ? 'PARTIALLY PAID' : 'PAID' }}</p>
+    </section>
+    <section class="label-items">
+      <strong class="label-items-title">ITEMS</strong>
+      <div class="label-product" *ngFor="let row of workspace.products.controls">
+        <span class="label-product-name">
+          <strong>{{ row.controls.productType.value }}</strong>
+          <span class="label-product-options">
+            <span *ngIf="row.controls.size.value"><b>Size:</b> {{ row.controls.size.value }}</span>
+            <span *ngIf="row.controls.color.value"><b>Color:</b> {{ row.controls.color.value }}</span>
+          </span>
+        </span>
+        <strong class="label-product-quantity">&times; {{ row.controls.quantity.value }}</strong>
+      </div>
+    </section>
+    <section class="label-sender">
+      <div class="label-sender-heading">
+        <div>
+          <b>RETURN ADDRESS</b>
+          <strong class="peace-prints-wordmark">{{ workspace.business.name }}</strong>
+        </div>
+        <div class="label-location-qr">
+          <svg #labelLocationQr role="img" aria-label="QR code for PeacePrint's return location"></svg>
+          <span>RETURN LOCATION</span>
+        </div>
+      </div>
+      <ng-container *ngFor="let line of workspace.business.addressLines">
+        <span *ngIf="!line.toLowerCase().includes('gstin') && !line.toLowerCase().includes('state code')">{{ line }}</span>
+      </ng-container>
+      <span><b>{{ workspace.business.stateCodeLabel }}</b> {{ workspace.business.stateCode }}</span>
+      <span><b>{{ workspace.business.phoneLabel }}</b> {{ workspace.business.phone }}</span>
+    </section>
+    <div class="label-order"><span>ORDER NUMBER</span><strong>{{ workspace.invoiceForm.controls.orderNumber.value }}</strong></div>
+    <div class="label-barcode-block">
+      <svg #labelBarcode class="label-barcode" role="img" [attr.aria-label]="'Code 128 barcode for order ' + workspace.invoiceForm.controls.orderNumber.value"></svg>
+    </div>
+    <div class="label-invoice"><span>Invoice No.: {{ workspace.invoiceForm.controls.invoiceNumber.value }}</span><span>Invoice Date: {{ workspace.formatDate(workspace.invoiceForm.controls.invoiceDate.value) }}</span></div>
+    <strong class="label-auto">THIS IS AN AUTO GENERATED LABEL AND DOES NOT NEED SIGNATURE.</strong>
+  </article>
+
+  <article class="order-barcode-label print-page">
+    <div class="barcode-label-brand">
+      <img [src]="workspace.logoPath" alt="PeacePrint's logo">
+      <strong class="peace-prints-wordmark">PeacePrint's</strong>
+    </div>
+    <svg #orderBarcode role="img" [attr.aria-label]="'Code 128 barcode for order ' + workspace.invoiceForm.controls.orderNumber.value"></svg>
+    <strong class="barcode-order-number">{{ workspace.invoiceForm.controls.orderNumber.value }}</strong>
+  </article>
+</section>

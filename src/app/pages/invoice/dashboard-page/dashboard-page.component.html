@@ -1,0 +1,99 @@
+<section class="workspace-section" *ngIf="workspace.activeSection() === 'dashboard'">
+        <div class="workspace-hero">
+          <div class="workspace-hero-copy">
+            <span class="workspace-eyebrow"><span aria-hidden="true">✿</span> YOUR LITTLE BUSINESS STUDIO</span>
+            <h1>A lovely day to create.</h1>
+            <p>Here’s your happy little snapshot of orders, sales, and stock.</p>
+          </div>
+          <div class="workspace-hero-actions">
+            <ion-button type="button" class="hero-order-button" (click)="workspace.selectSection('newOrder')">
+              <ion-icon name="add-outline" slot="start" aria-hidden="true"></ion-icon>
+              New Order
+            </ion-button>
+            <ion-button type="button" class="hero-quotation-button" fill="outline" (click)="workspace.selectSection('quotation')">
+              <ion-icon name="document-text-outline" slot="start" aria-hidden="true"></ion-icon>
+              New Quotation
+            </ion-button>
+          </div>
+        </div>
+
+        <div class="metric-grid" aria-label="Business summary">
+          <div class="metric-card">
+            <div class="metric-card-top"><span>Total Orders</span><span class="metric-icon" aria-hidden="true">📦</span></div>
+            <strong>{{ workspace.dashboardStats().totalOrders }}</strong>
+          </div>
+          <div class="metric-card">
+            <div class="metric-card-top"><span>Completed</span><span class="metric-icon" aria-hidden="true">🌼</span></div>
+            <strong>{{ workspace.dashboardStats().completedOrders }}</strong>
+          </div>
+          <div class="metric-card">
+            <div class="metric-card-top"><span>Pending</span><span class="metric-icon" aria-hidden="true">⏳</span></div>
+            <strong>{{ workspace.dashboardStats().pendingOrders }}</strong>
+          </div>
+          <div class="metric-card">
+            <div class="metric-card-top"><span>Total Items</span><span class="metric-icon" aria-hidden="true">👕</span></div>
+            <strong>{{ workspace.dashboardStats().totalItems }}</strong>
+          </div>
+          <div class="metric-card">
+            <div class="metric-card-top"><span>Quotations</span><span class="metric-icon" aria-hidden="true">💌</span></div>
+            <strong>{{ workspace.dashboardStats().quotations }}</strong>
+          </div>
+          <div class="metric-card">
+            <div class="metric-card-top"><span>COD Orders</span><span class="metric-icon" aria-hidden="true">🛍️</span></div>
+            <strong>{{ workspace.dashboardStats().codOrders }}</strong>
+          </div>
+          <div class="metric-card">
+            <div class="metric-card-top"><span>Postpaid Orders</span><span class="metric-icon" aria-hidden="true">📬</span></div>
+            <strong>{{ workspace.dashboardStats().postpaidOrders }}</strong>
+          </div>
+          <div class="metric-card">
+            <div class="metric-card-top"><span>Pending Value</span><span class="metric-icon" aria-hidden="true">🧡</span></div>
+            <strong>{{ workspace.pendingTotal() | currency:'INR':'symbol':'1.2-2' }}</strong>
+          </div>
+          <div class="metric-card">
+            <div class="metric-card-top"><span>Sales Value</span><span class="metric-icon" aria-hidden="true">✨</span></div>
+            <strong>{{ workspace.salesTotal() | currency:'INR':'symbol':'1.2-2' }}</strong>
+          </div>
+        </div>
+
+        <section class="sales-chart-card" aria-label="Dashboard charts">
+          <nav class="dashboard-chart-tabs" aria-label="Choose dashboard graph">
+            <button type="button" [class.active]="workspace.dashboardGraph() === 'sales'" (click)="workspace.dashboardGraph.set('sales')">Sales trend</button>
+            <button type="button" [class.active]="workspace.dashboardGraph() === 'orders'" (click)="workspace.dashboardGraph.set('orders')">Orders</button>
+            <button type="button" [class.active]="workspace.dashboardGraph() === 'stock'" (click)="workspace.dashboardGraph.set('stock')">Stock by product</button>
+          </nav>
+          <div class="sales-chart-heading">
+            <div>
+              <span>{{ workspace.dashboardGraph() === 'sales' ? 'Sales trend' : workspace.dashboardGraph() === 'orders' ? 'Order overview' : 'Inventory balance' }}</span>
+              <h2>{{ workspace.dashboardGraph() === 'sales' ? 'Monthly sales · ' + workspace.salesYear() : workspace.dashboardGraph() === 'orders' ? 'Orders by status' : 'Units by product type' }}</h2>
+            </div>
+            <strong *ngIf="workspace.dashboardGraph() === 'sales'">{{ workspace.salesTotal() | currency:'INR':'symbol':'1.0-0' }}</strong>
+            <strong *ngIf="workspace.dashboardGraph() === 'orders'">{{ workspace.dashboardStats().totalOrders }} total</strong>
+            <strong *ngIf="workspace.dashboardGraph() === 'stock'">{{ workspace.totalStockUnits() }} units</strong>
+          </div>
+          <div class="sales-chart" *ngIf="workspace.dashboardGraph() === 'sales'" role="img" aria-label="Bar chart of monthly invoice sales">
+            <div class="sales-chart-column" *ngFor="let month of workspace.monthlySales()"
+              [attr.aria-label]="month.label + ': ' + (month.total | currency:'INR':'symbol':'1.0-0')">
+              <span class="sales-chart-value" *ngIf="month.total > 0">{{ month.total | currency:'INR':'symbol':'1.0-0' }}</span>
+              <div class="sales-chart-track">
+                <div class="sales-chart-bar" [style.height.%]="month.height"></div>
+              </div>
+              <span class="sales-chart-label">{{ month.label }}</span>
+            </div>
+          </div>
+          <p class="sales-chart-empty" *ngIf="workspace.dashboardGraph() === 'sales' && workspace.salesTotal() === 0">Complete invoices to see monthly sales.</p>
+          <div class="dashboard-horizontal-chart" *ngIf="workspace.dashboardGraph() === 'orders'">
+            <div class="dashboard-chart-row" *ngFor="let item of workspace.orderGraphData()">
+              <span>{{ item.label }}</span><div class="dashboard-chart-track"><div class="dashboard-chart-fill" [style.width.%]="item.width"></div></div><strong>{{ item.value }}</strong>
+            </div>
+            <p class="sales-chart-empty" *ngIf="workspace.dashboardStats().totalOrders === 0 && workspace.savedQuotations().length === 0">Orders and quotations will appear here.</p>
+          </div>
+          <div class="dashboard-horizontal-chart" *ngIf="workspace.dashboardGraph() === 'stock'">
+            <div class="dashboard-chart-row" *ngFor="let item of workspace.inventoryGraphData()">
+              <span>{{ item.label }}</span><div class="dashboard-chart-track"><div class="dashboard-chart-fill stock-chart-fill" [style.width.%]="item.width"></div></div><strong>{{ item.value }}</strong>
+            </div>
+            <p class="sales-chart-empty" *ngIf="workspace.inventoryItems().length === 0">Add inventory to see stock by product type.</p>
+          </div>
+        </section>
+
+      </section>

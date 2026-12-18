@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 300" role="img" aria-label="Hoodie">
+  <defs>
+    <linearGradient id="hoodie" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#263d38"/>
+      <stop offset="1" stop-color="#0f1816"/>
+    </linearGradient>
+  </defs>
+  <path d="M50 265c29 20 132 22 161 1 0-58-5-120-18-165l42 38 21-37-61-61-45-18h-39L66 41 5 102l21 37 42-38C55 147 50 207 50 265z" fill="url(#hoodie)" stroke="#f4c84f" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M91 36c2 34 20 51 39 51s37-17 39-51c-14-15-64-15-78 0z" fill="#152622" stroke="#f4c84f" stroke-width="5"/>
+  <path d="M97 167h66c17 0 29 13 27 30l-5 45H75l-5-45c-2-17 10-30 27-30z" fill="#213a34" stroke="#ffffff" stroke-opacity=".45" stroke-width="4"/>
+  <path d="M119 98h22v48h-22z" fill="#e64541"/>
+  <path d="M103 117h54" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+</svg>

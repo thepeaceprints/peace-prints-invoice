@@ -1,0 +1,150 @@
+<section class="preview-shell" *ngIf="workspace.quotationGenerated()">
+  <div class="preview-actions no-print">
+    <ion-button fill="outline" (click)="workspace.editQuotation()">
+      <ion-icon name="arrow-back-outline" slot="start"></ion-icon>
+      Back
+    </ion-button>
+    <ion-button fill="outline" (click)="workspace.printQuotation()">
+      <ion-icon name="print-outline" slot="start"></ion-icon>
+      Print
+    </ion-button>
+    <ion-button (click)="workspace.downloadQuotationPdf()" [disabled]="workspace.isExporting()">
+      <ion-icon name="download-outline" slot="start"></ion-icon>
+      {{ workspace.isExporting() ? 'Exporting...' : 'Download PDF' }}
+    </ion-button>
+  </div>
+
+  <article #quotationPaper class="invoice-paper quotation-paper print-page gst-registration-disabled">
+    <div class="print-timestamp">{{ workspace.formatPrintDateTime() }}</div>
+
+    <header class="invoice-top">
+      <img class="brand-logo" [src]="workspace.logoPath" alt="PeacePrint's logo">
+      <h1 class="peace-prints-wordmark">PeacePrint's</h1>
+      <span>CUSTOM PRINTING &amp; PERSONALIZED PRODUCTS</span>
+      <p>Karnataka, India | State Code : 29 | Ph: 7892866463 | Email: thepeaceprints&#64;gmail.com |  UDYAM-KR-03-0583853</p>
+      <p class="product-range">MUGS &#8226; CAPS &#8226; COLLAR T-SHIRTS &#8226; ROUND-NECK TEES &#8226; OVERSIZED T-SHIRTS &#8226; HOODIES &#8226; AND MORE</p>
+    </header>
+
+    <h2 class="tax-heading">QUOTATION</h2>
+
+    <section class="invoice-meta-grid">
+      <div class="meta-box">
+        <h3>Shipping Address</h3>
+        <p><strong>{{ workspace.invoiceForm.controls.customerName.value }}</strong></p>
+        <p class="customer-full-address"><strong>Full Address:</strong> {{ workspace.invoiceForm.controls.address.value }}</p>
+        <p *ngIf="workspace.customerArea()"><strong>Area / Locality:</strong> {{ workspace.customerArea() }}</p>
+        <p><strong>City:</strong> {{ workspace.customerCity() }}</p>
+        <p><strong>State:</strong> {{ workspace.invoiceForm.controls.state.value }}</p>
+        <p><strong>PIN Code:</strong> {{ workspace.invoiceForm.controls.pincode.value }}</p>
+        <p><strong>Mobile Number:</strong> {{ workspace.invoiceForm.controls.mobileNumber.value }}</p>
+      </div>
+      <div class="meta-box sold-by-box">
+        <h3>Quoted By</h3>
+        <p class="sold-by-name">{{ workspace.business.invoiceDisplayName }}</p>
+        <p class="sold-by-tagline">{{ workspace.business.invoiceTagline }}</p>
+        <p class="sold-by-udyam"><strong>{{ workspace.business.udyamLabel }}</strong> {{ workspace.business.udyamRegistrationNumber }}</p>
+        <p *ngFor="let line of workspace.business.invoiceAddressLines">{{ line }}</p>
+        <p><strong>{{ workspace.business.stateCodeLabel }}</strong> {{ workspace.business.stateCode }}</p>
+        <p><strong>{{ workspace.business.gstinLabel }}</strong> {{ workspace.business.gstin }}</p>
+        <p><strong>{{ workspace.business.phoneLabel }}</strong> {{ workspace.business.phone }}</p>
+        <p><strong>{{ workspace.business.emailLabel }}</strong> {{ workspace.business.email }}</p>
+      </div>
+      <div class="meta-box details-box">
+        <h3>Quotation Details</h3>
+        <p><span>Quotation No.</span><strong>{{ workspace.invoiceForm.controls.orderNumber.value }}</strong></p>
+        <p><span>Quotation Date</span><strong>{{ workspace.formatDate(workspace.invoiceForm.controls.orderDate.value) }}</strong></p>
+        <p><span>Sales Channel</span><strong>{{ workspace.invoiceForm.controls.channel.value }}</strong></p>
+        <p><span>Total Quantity</span><strong>{{ workspace.totalQuantity() }}</strong></p>
+      </div>
+    </section>
+
+    <section class="table-wrap">
+      <table class="invoice-table quotation-product-table">
+        <thead>
+          <tr>
+            <th>S.NO</th>
+            <th>PRODUCT NAME</th>
+            <th>QTY</th>
+            <th>UNIT PRICE</th>
+            <th>DISCOUNT</th>
+            <th class="gst-registration-disabled-field">TAXABLE VALUE</th>
+            <th class="gst-registration-disabled-field">GST</th>
+            <th>TOTAL</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let row of workspace.products.controls; let i = index; trackBy: workspace.trackByIndex">
+            <td>{{ i + 1 }}</td>
+            <td class="product-cell">
+              <strong>{{ workspace.productDisplayName(row) }}</strong>
+              <span>{{ workspace.productCode(row) }}</span>
+            </td>
+            <td>{{ row.controls.quantity.value }}</td>
+            <td>{{ row.controls.unitPrice.value | currency:'INR':'symbol':'1.2-2' }}</td>
+            <td>{{ workspace.rowTotals(row).discountAmount | currency:'INR':'symbol':'1.2-2' }}</td>
+            <td class="gst-registration-disabled-field">{{ workspace.rowTotals(row).taxableValue | currency:'INR':'symbol':'1.2-2' }}</td>
+            <td class="gst-registration-disabled-field">{{ (workspace.rowTotals(row).cgst + workspace.rowTotals(row).sgst + workspace.rowTotals(row).igst) | currency:'INR':'symbol':'1.2-2' }}</td>
+            <td>{{ workspace.rowTotals(row).taxableValue | currency:'INR':'symbol':'1.2-2' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="invoice-bottom quotation-bottom">
+      <div class="signature-box">
+        <p>Notes</p>
+        <div class="quotation-notes">
+          <div class="quotation-note-group">
+            <strong>Quotation Validity</strong>
+            <p>Prices are valid for 3 days from the quotation date. Final invoice may change if quantity, product, printing or delivery details change.</p>
+          </div>
+          <div class="quotation-note-group">
+            <strong class="quotation-notes-title">Payment Terms</strong>
+            <ul>
+              <li>50% advance payment is mandatory for order confirmation.</li>
+              <li>Remaining 50% payment must be paid before delivery/dispatch.</li>
+              <li>Order processing will begin only after receiving the 50% advance payment.</li>
+              <li>Delivery/dispatch will be made only after receiving the full payment.</li>
+            </ul>
+          </div>
+          <div class="quotation-owner-signature">
+            <img [src]="workspace.signatureImage" alt="Puneeth Gowda signature">
+            <strong>Owner / Authorized Signatory</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="quotation-summary-column">
+        <div class="totals-box">
+          <p><span>Total Quantity</span><strong>{{ workspace.totalQuantity() }}</strong></p>
+          <p class="gst-registration-disabled-field"><span>Taxable Value</span><strong>{{ workspace.invoiceTotals().taxableValue | currency:'INR':'symbol':'1.2-2' }}</strong></p>
+          <p class="gst-registration-disabled-field"><span>GST</span><strong>{{ (workspace.invoiceTotals().cgst + workspace.invoiceTotals().sgst + workspace.invoiceTotals().igst) | currency:'INR':'symbol':'1.2-2' }}</strong></p>
+          <p><span>Discount</span><strong>{{ workspace.invoiceTotals().discountAmount | currency:'INR':'symbol':'1.2-2' }}</strong></p>
+          <p class="net-total"><span>QUOTATION TOTAL</span><strong>{{ workspace.invoiceTotals().taxableValue | currency:'INR':'symbol':'1.2-2' }}</strong></p>
+        </div>
+        <section class="quotation-delivery-box">
+          <h3>Delivery Terms</h3>
+          <ul>
+            <li>Orders above &#8377;1,499 qualify for free delivery across India.</li>
+            <li>Standard delivery takes 3–5 working days.</li>
+            <li>Same-day delivery is available for an additional charge.</li>
+          </ul>
+        </section>
+      </div>
+    </section>
+
+    <section class="amount-words">
+      <strong>Amount in words:</strong>
+      <span>{{ workspace.amountInWords(workspace.invoiceTotals().taxableValue) | titlecase }}</span>
+    </section>
+
+    <footer class="invoice-footer">
+      <p class="quotation-disclaimer">THIS IS A QUOTATION, NOT AN INVOICE.</p>
+      <p class="follow-note">
+        Follow our Instagram page
+        <b class="instagram-id"><ion-icon name="logo-instagram" aria-hidden="true"></ion-icon>&#64;thepeaceprints</b>
+        for more details and exclusive offers.
+      </p>
+    </footer>
+  </article>
+</section>

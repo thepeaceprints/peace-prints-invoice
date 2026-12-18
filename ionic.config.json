@@ -1,0 +1,8 @@
+{
+  "name": "PEACE PRINTS Invoice",
+  "integrations": {},
+  "type": "angular",
+  "angular": {
+    "project": "peace-prints-invoice"
+  }
+}

@@ -1,0 +1,39 @@
+.app-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 100%;
+  padding: 13px 16px;
+  border-top: 1px solid #eee5eb;
+  background: linear-gradient(100deg, #fffaf9, #fff 50%, #faf8fc);
+  color: #827b84;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.footer-logo {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  padding: 2px;
+  border-radius: 8px;
+  background: #fff1ec;
+  box-shadow: inset 0 0 0 1px #f0ded9;
+}
+
+@media (max-width: 600px) {
+  .app-footer {
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 10px 8px;
+    text-align: center;
+  }
+
+  .app-footer span {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+}

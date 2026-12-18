@@ -1,0 +1,61 @@
+<section class="workspace-section" *ngIf="workspace.activeSection() === 'salesAccess' && workspace.userRole === 'admin'">
+        <div class="section-heading">
+          <span>Access control</span>
+          <h2>User permissions</h2>
+          <p>Choose which workspace sections each user can access.</p>
+        </div>
+        <div class="saved-table-card sales-login-settings">
+          <h3>Create a user</h3>
+          <p>Create a login and choose its role. Non-admin roles use the staff permissions selected above; Admin users have admin access.</p>
+          <div class="inventory-fields">
+            <label>Name<input name="newUserName" [(ngModel)]="workspace.newUser.name" [ngModelOptions]="{standalone: true}" autocomplete="off"></label>
+            <label>Username<input name="newUsername" [(ngModel)]="workspace.newUser.userId" [ngModelOptions]="{standalone: true}" autocomplete="off"></label>
+            <label>Password<input name="newUserPassword" type="password" [(ngModel)]="workspace.newUser.password" [ngModelOptions]="{standalone: true}" autocomplete="new-password"></label>
+            <label>Role<select name="newUserRole" [(ngModel)]="workspace.newUser.role" [ngModelOptions]="{standalone: true}"><option value="sales">Sales</option><option value="manager">Manager</option><option value="accounts">Accounts</option><option value="inventory">Inventory</option><option value="admin">Admin</option></select></label>
+          </div>
+          <ion-button type="button" (click)="workspace.createUser()">Add User</ion-button>
+          <details class="sales-user-list" *ngIf="workspace.salesUsers().length">
+            <summary class="sales-user-list-heading">
+              <div><h4>Users</h4><span>Manage account names, roles, and passwords</span></div>
+              <span class="sales-user-count">{{ workspace.salesUsers().length }}</span>
+              <span class="sales-user-list-chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="sales-user-grid">
+              <article class="sales-user-card" *ngFor="let user of workspace.salesUsers()">
+                <div class="sales-user-card-heading">
+                  <div class="sales-user-identity">
+                    <span class="sales-user-avatar">{{ (user.name || user.userId).charAt(0).toUpperCase() }}</span>
+                    <div><strong>{{ user.name || 'Name not set' }}</strong><span>{{ user.userId }}</span></div>
+                  </div>
+                  <div class="sales-user-badges">
+                    <span class="sales-user-role">{{ user.role | titlecase }}</span>
+                  </div>
+                </div>
+                <div class="sales-user-actions">
+                  <ion-button type="button" fill="outline" size="small" (click)="workspace.startNameChange(user.userId, user.name)">Edit Name</ion-button>
+                  <ion-button type="button" fill="outline" size="small" (click)="workspace.startRoleChange(user.userId, user.role)">Edit Role</ion-button>
+                  <ion-button type="button" fill="outline" size="small" (click)="workspace.startPasswordChange(user.userId)">Change Password</ion-button>
+                  <ion-button *ngIf="workspace.isSuperAdmin" type="button" fill="clear" color="danger" size="small" (click)="workspace.removeSalesUser(user.userId)">Remove</ion-button>
+                </div>
+                <app-user-permissions
+                  [options]="workspace.salesSectionOptions"
+                  [permissions]="user.permissions ?? workspace.salesSections()"
+                  (permissionChange)="workspace.setUserSection(user.userId, $event.section, $event.enabled)">
+                </app-user-permissions>
+                <div class="sales-password-change" *ngIf="workspace.nameChangeFor() === user.userId">
+                  <label>Name<input [name]="'name-' + user.userId" [(ngModel)]="workspace.nameChangeValue" [ngModelOptions]="{standalone: true}" autocomplete="off"></label>
+                  <ion-button type="button" size="small" (click)="workspace.changeSalesName(user.userId)">Save Name</ion-button>
+                </div>
+                <div class="sales-password-change" *ngIf="workspace.roleChangeFor() === user.userId">
+                  <label>Role<select [name]="'role-' + user.userId" [(ngModel)]="workspace.roleChangeValue" [ngModelOptions]="{standalone: true}"><option value="sales">Sales</option><option value="manager">Manager</option><option value="accounts">Accounts</option><option value="inventory">Inventory</option><option value="admin">Admin</option></select></label>
+                  <ion-button type="button" size="small" (click)="workspace.changeSalesRole(user.userId)">Save Role</ion-button>
+                </div>
+                <div class="sales-password-change" *ngIf="workspace.passwordChangeFor() === user.userId">
+                  <label>New password<input [name]="'password-' + user.userId" type="password" [(ngModel)]="workspace.passwordChangeValue" [ngModelOptions]="{standalone: true}" autocomplete="new-password"></label>
+                  <ion-button type="button" size="small" (click)="workspace.changeSalesPassword(user.userId)">Save Password</ion-button>
+                </div>
+              </article>
+            </div>
+          </details>
+        </div>
+      </section>

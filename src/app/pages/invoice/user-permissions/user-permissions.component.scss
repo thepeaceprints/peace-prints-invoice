@@ -1,0 +1,19 @@
+.user-section-permissions {
+  margin: 0 14px 12px;
+  padding: 10px;
+  border: 1px solid #e8e5dd;
+  border-radius: 9px;
+  background: #fafbf9;
+}
+
+.user-section-permissions h5 {
+  margin: 0 0 6px;
+  color: #40584b;
+  font-size: 12px;
+}
+
+.user-section-permissions ion-item {
+  --min-height: 34px;
+  --background: transparent;
+  font-size: 12px;
+}

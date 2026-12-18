@@ -1,0 +1,38 @@
+<section class="workspace-section" *ngIf="workspace.activeSection() === 'scanOrder'">
+        <div class="section-heading">
+          <span>Barcode lookup</span>
+          <h2>Scan an order barcode</h2>
+          <p>Focus the field and scan with a USB or Bluetooth barcode scanner.</p>
+        </div>
+        <div class="scan-order-card">
+          <label for="order-barcode-input">Order number or AWB</label>
+          <div class="scan-order-controls">
+            <input id="order-barcode-input" type="text" autocomplete="off" placeholder="Scan barcode here" [value]="workspace.scanCode()" (input)="workspace.onScanCodeInput($event)" (keydown.enter)="$event.preventDefault(); workspace.lookupScannedOrder()">
+            <ion-button type="button" (click)="workspace.lookupScannedOrder()">Find Order</ion-button>
+            <ion-button type="button" fill="outline" (click)="workspace.scannerActive() ? workspace.stopCameraScan() : workspace.startCameraScan(scannerVideo)">{{ workspace.scannerActive() ? 'Stop Camera' : 'Use Camera' }}</ion-button>
+          </div>
+          <video #scannerVideo class="barcode-camera-preview" [hidden]="!workspace.scannerActive()" playsinline muted></video>
+          <div class="empty-state" *ngIf="workspace.scanError()">{{ workspace.scanError() }}</div>
+          <article class="scanned-order-details" *ngIf="workspace.scannedOrder() as order">
+            <div class="section-heading">
+              <span>Order found</span>
+              <h2>{{ order.data.orderNumber }}</h2>
+            </div>
+            <div class="scanned-order-grid">
+              <p><span>Customer</span><strong>{{ order.data.customerName }}</strong></p>
+              <p><span>Phone</span><strong>{{ order.data.mobileNumber }}</strong></p>
+              <p><span>Address</span><strong>{{ order.data.address }}, {{ order.data.city }}, {{ order.data.state }} {{ order.data.pincode }}</strong></p>
+              <p><span>Invoice</span><strong>{{ order.data.invoiceNumber }} · {{ order.data.invoiceDate | date:'dd/MM/yyyy' }}</strong></p>
+              <p><span>AWB</span><strong>{{ order.data.awbNumber || 'Not provided' }}</strong></p>
+              <p><span>Payment</span><strong>{{ order.data.paymentMethod }}</strong></p>
+            </div>
+            <h3>Items</h3>
+            <div class="scanned-order-item" *ngFor="let item of order.data.products">
+              <span>{{ item.productType }} / {{ item.color }} / {{ item.size }} × {{ item.quantity }}</span>
+              <strong>{{ item.unitPrice * item.quantity | currency:'INR':'symbol':'1.2-2' }}</strong>
+            </div>
+            <p class="scanned-order-total"><span>Order total</span><strong>{{ order.totals.netTotal | currency:'INR':'symbol':'1.2-2' }}</strong></p>
+          </article>
+          <div class="empty-state" *ngIf="workspace.scanAttempted() && !workspace.scannedOrder()">No saved order matches “{{ workspace.scanCode() }}” in this browser.</div>
+        </div>
+      </section>

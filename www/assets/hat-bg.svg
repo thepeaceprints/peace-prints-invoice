@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 190" role="img" aria-label="Hat">
+  <path d="M56 121c10-51 45-86 98-86s89 36 98 86H56z" fill="#182d28" stroke="#f4c84f" stroke-width="7"/>
+  <path d="M92 121c5-35 27-58 62-58s58 23 63 58" fill="none" stroke="#2d6a5f" stroke-width="8" stroke-linecap="round"/>
+  <path d="M36 119h215c25 0 43 15 43 35 0 18-18 25-49 20L22 145c-18-3-12-26 14-26z" fill="#f7f0e2" stroke="#17352f" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M132 82h44v31h-44z" fill="#e64541"/>
+  <path d="M141 92h26" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+</svg>

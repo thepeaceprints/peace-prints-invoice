@@ -1,0 +1,178 @@
+<ng-container [formGroup]="workspace.invoiceForm">
+<section class="workspace-section" *ngIf="workspace.activeSection() === 'invoiceCreation'">
+  <div class="section-heading">
+    <span>Invoice Creation</span>
+    <h2>Re-check order total and customer details</h2>
+  </div>
+  <div class="summary-ledger gst-registration-disabled" *ngIf="workspace.reviewOrder(); else noReview">
+    <p><span>Customer</span><strong>{{ workspace.invoiceForm.controls.customerName.value }}</strong></p>
+    <p><span>Order Number</span><strong>{{ workspace.invoiceForm.controls.orderNumber.value }}</strong></p>
+    <p><span>Invoice Number</span><strong>{{ workspace.invoiceForm.controls.invoiceNumber.value }}</strong></p>
+    <p><span>Payment</span><strong>{{ workspace.invoiceForm.controls.paymentMethod.value }}</strong></p>
+    <p><span>Product Rows</span><strong>{{ workspace.products.length }}</strong></p>
+    <p><span>Total Quantity</span><strong>{{ workspace.totalQuantity() }}</strong></p>
+    <p class="gst-registration-disabled-field"><span>Taxable Value</span><strong>{{ workspace.invoiceTotals().taxableValue | currency:'INR':'symbol':'1.2-2' }}</strong></p>
+    <p><span>Advance Payment</span><strong>{{ workspace.invoiceTotals().advancePayment | currency:'INR':'symbol':'1.2-2' }}</strong></p>
+    <p class="highlight"><span>Net Total</span><strong>{{ workspace.invoiceTotals().netTotal | currency:'INR':'symbol':'1.2-2' }}</strong></p>
+    <p><span>Balance Payment</span><strong>{{ workspace.invoiceTotals().balancePayment | currency:'INR':'symbol':'1.2-2' }}</strong></p>
+  </div>
+  <ng-template #noReview>
+    <div class="empty-state">No pending order selected. Fill the details below to create and save a direct invoice.</div>
+  </ng-template>
+</section>
+
+<section class="workspace-section" *ngIf="workspace.activeSection() === 'newOrder' || workspace.activeSection() === 'invoiceCreation' || workspace.activeSection() === 'quotation'">
+  <ion-card class="panel-card">
+    <ion-card-header>
+      <ion-card-title>{{ workspace.activeSection() === 'quotation' ? 'Client Details' : 'Customer Details' }}</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <div class="form-grid">
+        <ion-item>
+          <ion-input appCapitalizeFirst label="Customer Name" labelPlacement="floating" formControlName="customerName"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-input label="Mobile Number" labelPlacement="floating" formControlName="mobileNumber" inputmode="tel"></ion-input>
+        </ion-item>
+        <ion-item class="wide">
+          <ion-textarea appCapitalizeFirst label="Address" labelPlacement="floating" formControlName="address" autoGrow="true"></ion-textarea>
+        </ion-item>
+        <ion-item>
+          <ion-input appCapitalizeFirst label="City" labelPlacement="floating" formControlName="city"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-select label="State" labelPlacement="floating" formControlName="state" interface="popover">
+            <ion-select-option *ngIf="!workspace.states.includes(workspace.invoiceForm.controls.state.value)" [value]="workspace.invoiceForm.controls.state.value">{{ workspace.invoiceForm.controls.state.value }}</ion-select-option>
+            <ion-select-option *ngFor="let state of workspace.states" [value]="state">{{ state }}</ion-select-option>
+          </ion-select>
+        </ion-item>
+        <ion-item>
+          <ion-input label="Pincode" labelPlacement="floating" formControlName="pincode" inputmode="numeric"></ion-input>
+        </ion-item>
+        <ion-item *ngIf="postOffices.length === 1">
+          <ion-input label="Area / Locality" labelPlacement="floating" [value]="selectedPostOffice?.Name" readonly></ion-input>
+        </ion-item>
+        <ion-item *ngIf="postOffices.length > 1">
+          <ion-select label="Area / Locality" labelPlacement="floating" interface="popover" [value]="selectedPostOffice" (ionChange)="selectPostOffice($event.detail.value)">
+            <ion-select-option *ngFor="let office of postOffices" [value]="office">{{ office.Name }}{{ office.Block ? ' - ' + office.Block : '' }}</ion-select-option>
+          </ion-select>
+        </ion-item>
+        <ion-item *ngIf="isPincodeLookupLoading" aria-live="polite">
+          <ion-spinner name="crescent"></ion-spinner>
+          <ion-label class="ion-padding-start">Looking up PIN code...</ion-label>
+        </ion-item>
+        <ion-note *ngIf="pincodeLookupMessage" color="danger" class="wide" role="alert">{{ pincodeLookupMessage }}</ion-note>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card class="panel-card">
+    <ion-card-header>
+      <ion-card-title>{{ workspace.activeSection() === 'quotation' ? 'Quotation Details' : 'Order Details' }}</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <div class="form-grid">
+        <ion-item *ngIf="workspace.activeSection() !== 'quotation'">
+          <ion-input appCapitalizeFirst label="Invoice Number" labelPlacement="floating" formControlName="invoiceNumber"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-input label="Invoice Date" labelPlacement="floating" type="date" formControlName="invoiceDate"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-input appCapitalizeFirst [label]="workspace.activeSection() === 'quotation' ? 'Quotation Number' : 'Order Number'" labelPlacement="floating" formControlName="orderNumber"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-input label="Order Date" labelPlacement="floating" type="date" formControlName="orderDate"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-input appCapitalizeFirst label="Channel" labelPlacement="floating" formControlName="channel"></ion-input>
+        </ion-item>
+        <ion-item *ngIf="workspace.activeSection() !== 'quotation'">
+          <ion-select label="Payment Method" labelPlacement="floating" formControlName="paymentMethod" interface="popover">
+            <ion-select-option *ngFor="let method of (workspace.activeSection() === 'quotation' ? workspace.quotationPaymentMethods : workspace.paymentMethods)" [value]="method" [disabled]="method === 'COD'">{{ method }}</ion-select-option>
+          </ion-select>
+        </ion-item>
+        <ion-item>
+          <ion-input appCapitalizeFirst label="AWB Number" labelPlacement="floating" formControlName="awbNumber"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-input label="Advance Payment" labelPlacement="floating" type="number" formControlName="advancePayment"></ion-input>
+        </ion-item>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card class="panel-card">
+    <ion-card-header class="products-header">
+      <ion-card-title>Items Price List</ion-card-title>
+      <ion-button type="button" size="small" fill="outline" (click)="workspace.addProduct()">
+        <ion-icon name="add-outline" slot="start"></ion-icon>
+        Add Row
+      </ion-button>
+    </ion-card-header>
+    <ion-card-content>
+      <div formArrayName="products" class="product-editor">
+        <div class="empty-state" *ngIf="workspace.products.length === 0">No items added yet. Select Add Row to enter an item.</div>
+        <div class="product-row" *ngFor="let row of workspace.products.controls; let i = index; trackBy: workspace.trackByIndex" [formGroupName]="i">
+          <ion-item>
+            <ion-select label="Product Type" labelPlacement="floating" formControlName="productType" interface="popover">
+              <ion-select-option *ngFor="let product of workspace.productTypes" [value]="product.label">{{ product.label }}</ion-select-option>
+            </ion-select>
+          </ion-item>
+          <ion-item>
+            <ion-select label="Color" labelPlacement="floating" formControlName="color" interface="popover">
+              <ion-select-option *ngFor="let color of workspace.colors" [value]="color.label">{{ color.label }}</ion-select-option>
+            </ion-select>
+          </ion-item>
+          <ion-item>
+            <ion-select label="Size" labelPlacement="floating" formControlName="size" interface="popover">
+              <ion-select-option *ngIf="workspace.activeSection() === 'quotation'" value="All Size">All Size</ion-select-option>
+              <ion-select-option *ngFor="let size of workspace.sizes" [value]="size">{{ size }}</ion-select-option>
+            </ion-select>
+          </ion-item>
+          <ion-item>
+            <ion-select label="Garment Supplied By" labelPlacement="floating" formControlName="garmentSource" interface="popover">
+              <ion-select-option *ngFor="let source of workspace.garmentSources" [value]="source.value">{{ source.label }}</ion-select-option>
+            </ion-select>
+          </ion-item>
+          <ion-item>
+            <ion-input label="Qty" labelPlacement="floating" type="number" formControlName="quantity"></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-input label="Unit Price" labelPlacement="floating" type="number" formControlName="unitPrice"></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-input label="Discount" labelPlacement="floating" type="number" formControlName="discount"></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-input label="GST %" labelPlacement="floating" type="number" formControlName="gstPercent"></ion-input>
+          </ion-item>
+          <div class="row-live-total">
+            <span>{{ workspace.productCode(row) }}</span>
+            <strong>{{ workspace.rowTotals(row).total | currency:'INR':'symbol':'1.2-2' }}</strong>
+          </div>
+          <div class="product-row-actions">
+            <div class="product-photo-control">
+            <div class="product-image-preview" *ngIf="row.controls.imageDataUrl.value">
+              <img [src]="row.controls.imageDataUrl.value" alt="Captured product" />
+              <button type="button" (click)="workspace.removeProductImage(i, 'front')" aria-label="Remove front product photo">Remove</button>
+            </div>
+            <div class="product-image-preview" *ngIf="row.controls.imageBackDataUrl.value">
+              <img [src]="row.controls.imageBackDataUrl.value" alt="Captured product back side" />
+              <button type="button" (click)="workspace.removeProductImage(i, 'back')" aria-label="Remove back-side product photo">Remove</button>
+            </div>
+            <ion-button type="button" size="small" fill="outline" (click)="workspace.startProductCamera(i, 'back')"
+              aria-label="Capture or retake product back photo" title="Capture or retake product back photo">
+              <ion-icon name="camera-outline" aria-hidden="true"></ion-icon>
+            </ion-button>
+            </div>
+            <ion-button type="button" fill="clear" color="danger" title="Remove product" aria-label="Remove product" (click)="workspace.removeProduct(i)">
+              <ion-icon name="trash-outline"></ion-icon>
+            </ion-button>
+          </div>
+        </div>
+      </div>
+    </ion-card-content>
+  </ion-card>
+</section>
+</ng-container>

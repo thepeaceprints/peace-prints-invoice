@@ -1,0 +1,39 @@
+<section class="workspace-section" *ngIf="workspace.activeSection() === 'inventoryStock'">
+        <div class="section-heading">
+          <span>Stock balance</span>
+          <h2>Search inventory</h2>
+          <p>Search by product code, variant code, product name, type, color, or size.</p>
+        </div>
+        <div class="summary-ledger">
+          <p><span>Product variants</span><strong>{{ workspace.inventoryItems().length }}</strong></p>
+          <p><span>Total units in stock</span><strong>{{ workspace.totalStockUnits() }}</strong></p>
+          <p class="highlight"><span>Low stock</span><strong>{{ workspace.lowStockItems().length }}</strong></p>
+        </div>
+        <nav class="inventory-category-tabs" aria-label="Stock product categories">
+          <button type="button" *ngFor="let category of workspace.inventoryCategories()"
+            [class.active]="workspace.selectedStockCategory === category"
+            [attr.aria-pressed]="workspace.selectedStockCategory === category"
+            (click)="workspace.selectStockCategory(category)">{{ category }}</button>
+        </nav>
+        <div class="inventory-search">
+          <ion-icon name="search-outline"></ion-icon>
+          <input name="workspace.inventorySearch" [(ngModel)]="workspace.inventorySearch" [ngModelOptions]="{standalone: true}" placeholder="Search PP-RD-BLC or Black T-shirt">
+          <ion-button *ngIf="workspace.userRole === 'admin'" type="button" (click)="workspace.selectSection('inventoryAdd')">Add inventory</ion-button>
+        </div>
+        <div class="saved-table-card" *ngIf="workspace.filteredInventoryItems().length; else noInventory">
+          <div class="saved-table-wrap">
+            <table class="saved-table inventory-table">
+              <thead><tr><th>Product code</th><th>Variant code</th><th>Item</th><th>Type</th><th>Color</th><th>Size</th><th>Balance</th><th>Alert at</th><th *ngIf="workspace.userRole === 'admin'">Actions</th></tr></thead>
+              <tbody>
+                <tr *ngFor="let item of workspace.filteredInventoryItems()">
+                  <td><strong>{{ item.productCode }}</strong></td><td><strong>{{ item.sku }}</strong></td><td>{{ item.name }}</td><td>{{ item.category }}</td><td>{{ item.color || '—' }}</td><td>{{ item.size || '—' }}</td>
+                  <td><span class="stock-badge" [class.low-stock-badge]="item.quantity <= item.lowStockAt">{{ item.quantity }} {{ item.quantity === 1 ? 'unit' : 'units' }}</span></td>
+                  <td>{{ item.lowStockAt }}</td>
+                  <td *ngIf="workspace.userRole === 'admin'"><div class="table-actions"><ion-button type="button" size="small" fill="outline" (click)="workspace.adjustInventory(item, -1)" [disabled]="item.quantity <= 0">−</ion-button><ion-button type="button" size="small" fill="outline" (click)="workspace.adjustInventory(item, 1)">+1</ion-button><ion-button type="button" size="small" fill="clear" (click)="workspace.editInventoryItem(item); workspace.selectSection('inventoryAdd')">Edit</ion-button></div></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <ng-template #noInventory><div class="empty-state">{{ workspace.inventoryItems().length ? 'No products match your search.' : 'No stock items yet. Add your first T-shirt, hoodie, cap, mug, or other product.' }}</div></ng-template>
+      </section>

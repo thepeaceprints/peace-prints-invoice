@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 260" role="img" aria-label="T-shirt">
+  <path d="M78 33 22 63 5 120l45 17 20-35v132h140V102l20 35 45-17-17-57-56-30c-12 27-33 42-62 42S90 60 78 33z" fill="#faf7ef" stroke="#17352f" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M91 37c7 24 24 36 49 36s42-12 49-36" fill="none" stroke="#e64541" stroke-width="8" stroke-linecap="round"/>
+  <path d="M82 151h116" stroke="#1f4f46" stroke-width="16" stroke-linecap="round"/>
+  <path d="M105 122h70" stroke="#f4c84f" stroke-width="14" stroke-linecap="round"/>
+  <path d="M112 183h56" stroke="#e64541" stroke-width="12" stroke-linecap="round"/>
+</svg>

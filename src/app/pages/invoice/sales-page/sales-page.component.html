@@ -1,0 +1,25 @@
+<section class="workspace-section" *ngIf="workspace.activeSection() === 'sales'">
+        <div class="section-heading">
+          <span>Sales</span>
+          <h2>Completed invoice sales</h2>
+        </div>
+        <div class="summary-ledger">
+          <p><span>Completed Invoices</span><strong>{{ workspace.completedOrders().length }}</strong></p>
+          <p><span>Total Items Sold</span><strong>{{ workspace.dashboardStats().totalItems }}</strong></p>
+          <p><span>Pending Order Value</span><strong>{{ workspace.pendingTotal() | currency:'INR':'symbol':'1.2-2' }}</strong></p>
+          <p class="highlight"><span>Total Invoice Sales</span><strong>{{ workspace.salesTotal() | currency:'INR':'symbol':'1.2-2' }}</strong></p>
+        </div>
+        <div class="order-list" *ngIf="workspace.completedOrders().length; else noSales">
+          <article class="order-card" *ngFor="let order of workspace.completedOrders()">
+            <div>
+              <span>{{ order.data.orderNumber }}</span>
+              <strong>{{ order.data.customerName }}</strong>
+              <p>{{ order.itemCount }} items | {{ order.data.paymentMethod }}</p>
+            </div>
+            <strong>{{ order.totals.netTotal | currency:'INR':'symbol':'1.2-2' }}</strong>
+          </article>
+        </div>
+        <ng-template #noSales>
+          <div class="empty-state">No completed invoices yet.</div>
+        </ng-template>
+      </section>

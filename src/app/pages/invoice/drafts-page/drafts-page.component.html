@@ -1,0 +1,22 @@
+<section class="workspace-section" *ngIf="workspace.activeSection() === 'drafts'">
+        <div class="section-heading">
+          <span>Saved locally on this device</span>
+          <h2>Drafts</h2>
+          <p>Incomplete invoices and quotations are saved automatically as you edit them.</p>
+        </div>
+        <div class="order-list" *ngIf="workspace.savedDrafts().length; else noDrafts">
+          <article class="order-card draft-card" *ngFor="let draft of workspace.savedDrafts()">
+            <div>
+              <span>{{ draft.type === 'quotation' ? 'Quotation draft' : draft.type === 'newOrder' ? 'New order draft' : 'Invoice draft' }}</span>
+              <strong>{{ draft.data.customerName || 'Untitled draft' }}</strong>
+              <p>{{ draft.data.orderNumber }} · Last saved {{ draft.updatedAt | date:'dd/MM/yyyy, h:mm a' }}</p>
+              <p>{{ draft.data.products.length }} item{{ draft.data.products.length === 1 ? '' : 's' }}</p>
+            </div>
+            <div class="order-card-actions">
+              <ion-button type="button" size="small" (click)="workspace.resumeDraft(draft)">Resume</ion-button>
+              <ion-button type="button" size="small" fill="outline" color="danger" (click)="workspace.deleteDraft(draft)">Delete</ion-button>
+            </div>
+          </article>
+        </div>
+        <ng-template #noDrafts><div class="empty-state">No drafts yet. Start an invoice or quotation and it will be saved here automatically.</div></ng-template>
+      </section>

@@ -1,0 +1,22 @@
+<section class="workspace-section" *ngIf="workspace.activeSection() === 'pending'">
+        <div class="section-heading">
+          <span>Pending Orders</span>
+          <h2>Orders waiting for completion</h2>
+        </div>
+        <div class="order-list" *ngIf="workspace.pendingOrders().length; else noPending">
+          <article class="order-card" *ngFor="let order of workspace.pendingOrders()">
+            <div>
+              <span>{{ order.data.orderNumber }}</span>
+              <strong>{{ order.data.customerName }}</strong>
+              <p>{{ order.itemCount }} items | {{ order.data.paymentMethod }} | Balance {{ order.totals.balancePayment | currency:'INR':'symbol':'1.2-2' }}</p>
+            </div>
+            <div class="order-card-actions">
+              <strong>{{ order.totals.netTotal | currency:'INR':'symbol':'1.2-2' }}</strong>
+              <ion-button type="button" size="small" (click)="workspace.completePendingOrder(order)">Complete</ion-button>
+            </div>
+          </article>
+        </div>
+        <ng-template #noPending>
+          <div class="empty-state">No pending orders. Create one from New Order.</div>
+        </ng-template>
+      </section>

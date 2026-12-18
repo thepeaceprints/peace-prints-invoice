@@ -1,0 +1,61 @@
+<section class="workspace-section" *ngIf="workspace.activeSection() === 'invoiceList'">
+        <div class="section-heading">
+          <span>Invoices</span>
+          <h2>Saved invoices</h2>
+        </div>
+        <div class="saved-table-card" *ngIf="workspace.completedOrders().length; else noInvoices">
+          <div class="invoice-list-tools">
+            <label>Search invoices<input type="search" [ngModel]="workspace.invoiceSearch" [ngModelOptions]="{standalone: true}" (ngModelChange)="workspace.updateInvoiceSearch($event)" placeholder="Invoice, order, customer, or phone"></label>
+            <label>Sort by<select [ngModel]="workspace.invoiceSortBy" [ngModelOptions]="{standalone: true}" (ngModelChange)="workspace.updateInvoiceSort($event)">
+              <option value="date">Date</option><option value="invoice">Invoice number</option><option value="order">Order number</option><option value="customer">Customer</option><option value="total">Total</option>
+            </select></label>
+            <ion-button type="button" fill="outline" size="small" (click)="workspace.toggleInvoiceSortDirection()">{{ workspace.invoiceSortDirection === 'asc' ? 'Ascending' : 'Descending' }}</ion-button>
+          </div>
+          <div class="saved-table-wrap">
+            <table class="saved-table">
+              <thead>
+                <tr>
+                  <th>S.No</th>
+                  <th>Invoice No</th>
+                  <th>Order No</th>
+                  <th>Customer</th>
+                  <th>Date</th>
+                  <th>Items</th>
+                  <th>Total</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let order of workspace.pagedInvoices(); let i = index; trackBy: workspace.trackByRecordId">
+                  <td>{{ workspace.invoiceListPageIndex() * workspace.savedListPageSize + i + 1 }}</td>
+                  <td>{{ order.data.invoiceNumber }}</td>
+                  <td>{{ order.data.orderNumber }}</td>
+                  <td><strong>{{ order.data.customerName }}</strong></td>
+                  <td>{{ workspace.formatDate(order.data.invoiceDate) }}</td>
+                  <td>{{ order.itemCount }}</td>
+                  <td>{{ order.totals.netTotal | currency:'INR':'symbol':'1.2-2' }}</td>
+                  <td>
+                    <div class="table-actions">
+                      <ion-button *ngIf="workspace.userRole === 'admin' || workspace.hasSalesSection('print')" type="button" size="small" fill="outline" (click)="workspace.openInvoice(order)">Open</ion-button>
+                      <ion-button *ngIf="workspace.userRole === 'admin'" type="button" size="small" fill="outline" (click)="workspace.editSavedInvoice(order)">Edit</ion-button>
+                      <ion-button *ngIf="workspace.userRole === 'admin' || workspace.hasSalesSection('print')" type="button" size="small" (click)="workspace.downloadSavedInvoice(order)" [disabled]="workspace.isExporting()">Download</ion-button>
+                    </div>
+                  </td>
+                </tr>
+                <tr *ngIf="workspace.filteredInvoices().length === 0"><td colspan="8" class="invoice-no-results">No saved invoices match your search.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-pagination">
+            <span>Showing {{ workspace.invoiceListStart() }}-{{ workspace.invoiceListEnd() }} of {{ workspace.filteredInvoices().length }}</span>
+            <div>
+              <ion-button type="button" size="small" fill="outline" (click)="workspace.previousInvoicePage()" [disabled]="workspace.invoiceListPageIndex() === 0">Previous</ion-button>
+              <strong>Page {{ workspace.invoiceListPageIndex() + 1 }} of {{ workspace.invoiceListPageCount() }}</strong>
+              <ion-button type="button" size="small" fill="outline" (click)="workspace.nextInvoicePage()" [disabled]="workspace.invoiceListPageIndex() + 1 >= workspace.invoiceListPageCount()">Next</ion-button>
+            </div>
+          </div>
+        </div>
+        <ng-template #noInvoices>
+          <div class="empty-state">No saved invoices yet. Complete an order and create an invoice first.</div>
+        </ng-template>
+      </section>

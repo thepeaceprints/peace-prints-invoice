@@ -1,0 +1,41 @@
+<aside class="workspace-sidebar" [class.collapsed]="collapsed" aria-label="Invoice workspace">
+  <button type="button" class="sidebar-toggle" (click)="toggleCollapsed()" [attr.aria-expanded]="!collapsed">
+    <ion-icon [name]="collapsed ? 'chevron-forward-outline' : 'chevron-back-outline'"></ion-icon>
+    <span>{{ collapsed ? 'Open' : 'Close' }}</span>
+  </button>
+
+  <div class="sidebar-brand">
+    <img [src]="logoPath" alt="PeacePrint's logo">
+    <div>
+      <strong class="peace-prints-wordmark">PeacePrint's</strong>
+      <span>Order Studio</span>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <ng-container *ngFor="let item of visibleItems">
+      <a
+        *ngIf="item.href; else workspaceItem"
+        [href]="item.href"
+        target="_blank"
+        rel="noopener noreferrer"
+        [attr.title]="collapsed ? item.label : null"
+      >
+        <ion-icon [name]="item.icon"></ion-icon>
+        <span>{{ item.label }}</span>
+      </a>
+      <ng-template #workspaceItem>
+        <button
+          type="button"
+          [class.active]="activeSection === item.section"
+          [attr.title]="collapsed ? item.label : null"
+          [attr.aria-current]="activeSection === item.section ? 'page' : null"
+          (click)="selectSection(item.section)"
+        >
+          <ion-icon [name]="item.icon"></ion-icon>
+          <span>{{ item.label }}</span>
+        </button>
+      </ng-template>
+    </ng-container>
+  </nav>
+</aside>

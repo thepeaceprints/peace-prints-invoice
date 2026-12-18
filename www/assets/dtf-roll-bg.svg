@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-label="DTF roll">
+  <defs>
+    <linearGradient id="roll" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.5" stop-color="#d9f1ea"/>
+      <stop offset="1" stop-color="#7fb8aa"/>
+    </linearGradient>
+    <linearGradient id="print" x1="0" x2="1">
+      <stop offset="0" stop-color="#f4c84f"/>
+      <stop offset="0.45" stop-color="#e64541"/>
+      <stop offset="1" stop-color="#1f4f46"/>
+    </linearGradient>
+  </defs>
+  <path d="M40 164c28-60 88-86 154-76 44 6 74 30 86 62 9 24-4 42-34 48-61 12-158-2-206-34z" fill="#0f211d" opacity=".22"/>
+  <ellipse cx="126" cy="112" rx="78" ry="50" fill="url(#roll)" stroke="#12342e" stroke-width="8"/>
+  <ellipse cx="126" cy="112" rx="42" ry="26" fill="#ffffff" stroke="#2d6a5f" stroke-width="6"/>
+  <ellipse cx="126" cy="112" rx="18" ry="11" fill="#163b34"/>
+  <path d="M123 62h112c39 0 64 31 52 67-11 32-46 55-88 55H96c25-12 39-38 41-65 2-25-3-46-14-57z" fill="#eef8f5" stroke="#17352f" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M160 82h90c11 0 20 9 18 20l-2 11H147l2-12c2-11 3-19 11-19z" fill="url(#print)" opacity=".9"/>
+  <path d="M145 132h117c-7 18-30 32-61 32H119c11-8 20-19 26-32z" fill="#ffffff" opacity=".9"/>
+</svg>

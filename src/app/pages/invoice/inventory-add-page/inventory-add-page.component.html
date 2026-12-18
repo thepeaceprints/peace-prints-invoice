@@ -1,0 +1,29 @@
+<section class="workspace-section" *ngIf="workspace.activeSection() === 'inventoryAdd'">
+        <div class="section-heading">
+          <span>Stock management</span>
+          <h2>{{ workspace.editingInventoryId ? 'Edit inventory item' : 'Add inventory' }}</h2>
+          <p>Add each product and color or size variant with a unique code and opening stock balance.</p>
+        </div>
+        <div class="summary-ledger">
+          <p><span>Product variants</span><strong>{{ workspace.inventoryItems().length }}</strong></p>
+          <p><span>Total units in stock</span><strong>{{ workspace.totalStockUnits() }}</strong></p>
+          <p class="highlight"><span>Low stock</span><strong>{{ workspace.lowStockItems().length }}</strong></p>
+        </div>
+        <div class="saved-table-card inventory-editor">
+          <h3>{{ workspace.editingInventoryId ? 'Edit stock item' : 'Add stock item' }}</h3>
+          <div class="inventory-fields">
+            <label>Product code<input name="inventoryCode" [(ngModel)]="workspace.inventoryDraft.productCode" [ngModelOptions]="{standalone: true}" placeholder="PP-RD-01"></label>
+            <label>Item name<input name="inventoryName" [(ngModel)]="workspace.inventoryDraft.name" [ngModelOptions]="{standalone: true}" placeholder="e.g. Classic cotton tee"></label>
+            <label>Type<select name="inventoryCategory" [(ngModel)]="workspace.inventoryDraft.category" [ngModelOptions]="{standalone: true}"><option *ngFor="let type of workspace.productTypes" [value]="type.label">{{ type.label }}</option><option value="Other">Other</option></select></label>
+            <label>Color<select name="inventoryColor" [(ngModel)]="workspace.inventoryDraft.color" [ngModelOptions]="{standalone: true}"><option value="">Select color</option><option *ngFor="let color of workspace.colors" [value]="color.label">{{ color.label }}</option></select></label>
+            <label>Size / variant<select name="inventorySize" [(ngModel)]="workspace.inventoryDraft.size" [ngModelOptions]="{standalone: true}"><option value="">Select size / variant</option><option *ngFor="let size of workspace.inventorySizes" [value]="size">{{ size }}</option></select></label>
+            <label>Starting balance<input name="inventoryQuantity" type="number" min="0" [(ngModel)]="workspace.inventoryDraft.quantity" [ngModelOptions]="{standalone: true}"></label>
+            <label>Low stock alert at<input name="inventoryLowStock" type="number" min="0" [(ngModel)]="workspace.inventoryDraft.lowStockAt" [ngModelOptions]="{standalone: true}"></label>
+          </div>
+          <div class="inventory-editor-actions">
+            <ion-button type="button" (click)="workspace.saveInventoryItem()">{{ workspace.editingInventoryId ? 'Save changes' : 'Add to inventory' }}</ion-button>
+            <ion-button type="button" fill="clear" *ngIf="workspace.editingInventoryId" (click)="workspace.cancelInventoryEdit()">Cancel</ion-button>
+            <ion-button type="button" fill="outline" (click)="workspace.selectSection('inventoryStock')">View stock</ion-button>
+          </div>
+        </div>
+      </section>

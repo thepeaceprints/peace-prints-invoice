@@ -1,0 +1,164 @@
+.app-header {
+  position: relative;
+  z-index: 20;
+  background: linear-gradient(105deg, #fffaf8 0%, #fff 48%, #f8f6fc 100%);
+  box-shadow: 0 5px 24px rgba(112, 91, 107, 0.075);
+}
+
+.app-header ion-toolbar {
+  --min-height: 76px;
+  --background: transparent;
+  --color: #38483f;
+  --border-width: 0;
+  --padding-start: clamp(14px, 2.6vw, 32px);
+  --padding-end: clamp(12px, 2.4vw, 28px);
+  border-bottom: 1px solid rgba(231, 221, 231, 0.78);
+}
+
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.toolbar-logo {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  object-fit: contain;
+  padding: 5px;
+  border: 1px solid #f0dcd8;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #fff, #fff1eb);
+  box-shadow: 0 5px 14px rgba(195, 129, 117, 0.12);
+}
+
+.brand-copy {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.brand-name {
+  color: #3d5147;
+  font-size: 17px;
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+.brand-name > span {
+  display: inline-block;
+  margin-left: 2px;
+  color: #d58d83;
+  font-size: 14px;
+  transform: rotate(-8deg);
+}
+
+.brand-caption {
+  color: #8a858d;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.015em;
+}
+
+.app-header ion-buttons {
+  gap: 10px;
+}
+
+.header-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 13px;
+  border: 1px solid #e2eee5;
+  border-radius: 999px;
+  background: #f2faf4;
+  color: #5b7966;
+  font-size: 12px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.header-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #75b68b;
+  box-shadow: 0 0 0 4px rgba(117, 182, 139, 0.14);
+}
+
+.logout-button {
+  min-height: 40px;
+  --border-radius: 14px;
+  --color: #94676d;
+  --background-hover: #fff0ef;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.logout-button ion-icon {
+  font-size: 17px;
+}
+
+@media (max-width: 680px) {
+  .app-header ion-toolbar {
+    --min-height: 64px;
+    --padding-start: 12px;
+    --padding-end: 8px;
+  }
+
+  .brand-lockup {
+    gap: 9px;
+  }
+
+  .toolbar-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 13px;
+  }
+
+  .brand-name {
+    font-size: 15px;
+  }
+
+  .brand-caption {
+    font-size: 10px;
+  }
+
+  .app-header ion-buttons {
+    gap: 2px;
+  }
+
+  .header-status {
+    min-height: 30px;
+    gap: 6px;
+    padding: 0 9px;
+    font-size: 10px;
+  }
+
+  .logout-button {
+    min-width: 0;
+    margin-inline: 0;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 390px) {
+  .header-status {
+    padding-inline: 7px;
+    font-size: 0;
+  }
+
+  .logout-button span {
+    display: none;
+  }
+
+  .logout-button ion-icon {
+    margin: 0;
+    font-size: 19px;
+  }
+}

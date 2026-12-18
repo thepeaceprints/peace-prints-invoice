@@ -1,0 +1,476 @@
+﻿@import "@ionic/angular/css/core.css";
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+@import "@ionic/angular/css/flex-utils.css";
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+
+:root {
+  --ion-font-family: Inter, Arial, Helvetica, sans-serif;
+  --ion-color-primary: #263b36;
+  --ion-color-primary-rgb: 38, 59, 54;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-background-color: #f8f4ee;
+  --app-visible-height: 100dvh;
+  --app-keyboard-offset: 0px;
+  --app-keyboard-safe-bottom: max(env(safe-area-inset-bottom), var(--app-keyboard-offset));
+}
+
+@font-face {
+  font-family: 'Harlow Solid Italic';
+  src: url('/assets/HARLOWSI_1.TTF') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+.peace-prints-wordmark {
+  font-family: 'Harlow Solid Italic', cursive !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+  letter-spacing: normal !important;
+}
+
+html,
+body {
+  min-height: 100%;
+  height: 100%;
+  width: 100%;
+  max-width: 100%;
+  background: #f8f4ee;
+  overflow-x: hidden;
+  overflow-y: auto !important;
+  overscroll-behavior-y: auto;
+  touch-action: pan-y;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+ion-app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  height: var(--app-visible-height);
+  min-height: 100vh;
+  min-height: 100dvh;
+  min-height: var(--app-visible-height);
+  overflow-y: hidden;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+app-root,
+app-login,
+app-invoice,
+app-main {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-height: 0;
+  overflow-x: hidden;
+}
+
+app-root {
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+app-login {
+  flex: 1 1 auto;
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+app-main {
+  display: block;
+  flex: 1 1 0;
+  height: auto;
+  min-height: 0;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+body.keyboard-open {
+  min-height: var(--app-visible-height);
+}
+
+body.keyboard-open ion-app {
+  height: var(--app-visible-height);
+  min-height: var(--app-visible-height);
+}
+
+body.keyboard-open app-main,
+body.keyboard-open .app-main-content {
+  min-height: 0;
+}
+
+input,
+textarea,
+select,
+ion-input,
+ion-textarea,
+ion-select,
+ion-item {
+  scroll-margin-top: 18px;
+  scroll-margin-bottom: calc(var(--app-keyboard-safe-bottom) + 96px);
+}
+
+body.keyboard-open .app-main-content,
+body.keyboard-open .login-page,
+body.keyboard-open .dashboard {
+  padding-bottom: calc(var(--app-keyboard-safe-bottom) + 24px);
+}
+
+body.keyboard-open .action-bar,
+body.keyboard-open .preview-actions {
+  position: static;
+}
+
+.shipping-label,
+.order-barcode-label {
+  display: none;
+}
+
+@media print {
+  .shipping-label,
+  .order-barcode-label {
+    display: none;
+  }
+
+  @page label {
+    size: 4in 6in;
+    margin: 0;
+  }
+
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  html,
+  body {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  app-invoice,
+  app-invoice .preview-shell,
+  app-invoice .print-page,
+  app-invoice .print-page * {
+    visibility: visible !important;
+  }
+
+  app-header,
+  app-footer,
+  .no-print,
+  .form-shell,
+  .preview-actions {
+    display: none !important;
+  }
+
+  ion-app,
+  ion-content,
+  app-main,
+  app-invoice,
+  app-invoice .dashboard,
+  app-invoice .preview-shell {
+    display: block !important;
+    width: 210mm !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    contain: none !important;
+  }
+
+  ion-content {
+    --padding-top: 0 !important;
+    --padding-bottom: 0 !important;
+    --padding-start: 0 !important;
+    --padding-end: 0 !important;
+    --offset-top: 0 !important;
+    --offset-bottom: 0 !important;
+    --overflow: visible !important;
+  }
+
+  app-invoice .print-page {
+    position: relative !important;
+    display: block !important;
+    width: 210mm !important;
+    min-height: 297mm !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+    color: #000000 !important;
+    background: #ffffff !important;
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  app-invoice .print-page * {
+    color: #000000 !important;
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+  }
+
+  app-invoice .print-page:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  body.print-invoice-only app-invoice .print-page:not(.invoice-front),
+  body.print-policy-only app-invoice .print-page:not(.policy-paper) {
+    display: none !important;
+    visibility: hidden !important;
+  }
+
+  body.print-label-only {
+    page: label;
+  }
+
+  html.print-label-only,
+  body.print-label-only {
+    width: 4in !important;
+    min-width: 4in !important;
+    height: 6in !important;
+    min-height: 6in !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+  }
+
+  body.print-label-only ion-app,
+  body.print-label-only ion-content,
+  body.print-label-only app-main,
+  body.print-label-only app-invoice,
+  body.print-label-only app-invoice .dashboard,
+  body.print-label-only app-invoice .preview-shell {
+    width: 4in !important;
+    min-width: 4in !important;
+    height: 6in !important;
+    min-height: 6in !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  body.print-label-only app-invoice .print-page:not(.shipping-label) {
+    display: none !important;
+    visibility: hidden !important;
+  }
+
+  body.print-label-only app-invoice .shipping-label {
+    page: label;
+    display: block !important;
+    width: 4in !important;
+    height: 6in !important;
+    min-height: 6in !important;
+    box-sizing: border-box !important;
+    padding: 0.18in 0.2in !important;
+    border: 0 !important;
+    font-family: Arial, sans-serif !important;
+    font-size: 7pt !important;
+    line-height: 1.08 !important;
+    overflow: hidden !important;
+    break-after: auto !important;
+    page-break-after: auto !important;
+  }
+
+  body.print-barcode-only {
+    page: barcode;
+  }
+
+  body.print-barcode-only,
+  html.print-barcode-only {
+    width: 2in !important;
+    min-width: 2in !important;
+    height: 1in !important;
+    min-height: 1in !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+  }
+
+  body.print-barcode-only ion-app,
+  body.print-barcode-only ion-content,
+  body.print-barcode-only app-main,
+  body.print-barcode-only app-invoice,
+  body.print-barcode-only app-invoice .dashboard,
+  body.print-barcode-only app-invoice .preview-shell {
+    width: 2in !important;
+    min-width: 2in !important;
+    height: 1in !important;
+    min-height: 1in !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  body.print-barcode-only app-invoice .print-page:not(.order-barcode-label) {
+    display: none !important;
+    visibility: hidden !important;
+  }
+
+  body.print-barcode-only app-invoice .order-barcode-label {
+    page: barcode;
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25mm;
+    width: 2in !important;
+    height: 1in !important;
+    min-height: 1in !important;
+    padding: 1mm 0.5mm !important;
+    box-sizing: border-box !important;
+    border: 0 !important;
+    overflow: hidden !important;
+    break-after: auto !important;
+    page-break-after: auto !important;
+  }
+
+  .order-barcode-label svg {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 48mm;
+    max-height: 9.5mm;
+  }
+
+  .order-barcode-label .barcode-label-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5mm;
+    height: 5.5mm;
+  }
+
+  .order-barcode-label .barcode-label-brand img {
+    display: block;
+    width: auto;
+    max-width: 20mm;
+    height: auto;
+    max-height: 5.5mm;
+    object-fit: contain;
+  }
+
+  .order-barcode-label .barcode-label-brand strong {
+    font: 700 7.5pt Arial, sans-serif;
+    line-height: 1;
+    text-align: center;
+  }
+
+  .order-barcode-label .barcode-order-number {
+    font: 700 8pt Arial, sans-serif;
+    line-height: 1;
+    text-align: center;
+  }
+
+  body.print-label-only app-invoice .shipping-label {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    gap: 3px !important;
+  }
+
+  .shipping-label p { margin: 2px 0; overflow-wrap: anywhere; }
+  .shipping-label .label-brand-frame { position: absolute; z-index: 2; inset: 0.035in; border: 1px solid #000; pointer-events: none; }
+  .shipping-label .frame-brand { position: absolute; display: block; overflow: hidden; color: #000; font: 700 4pt Arial, sans-serif; line-height: 1; white-space: nowrap; }
+  .shipping-label .frame-left { left: 0; }
+  .shipping-label .frame-right { right: 0; }
+  .shipping-label .frame-right { writing-mode: vertical-rl; text-orientation: mixed; }
+  .shipping-label .frame-left { writing-mode: vertical-rl; text-orientation: mixed; }
+  .shipping-label .frame-top, .shipping-label .frame-bottom { left: 0.16in; right: 0.16in; height: 0.1in; text-align: center; }
+  .shipping-label .frame-top { top: 0.005in; }
+  .shipping-label .frame-bottom { bottom: 0.005in; }
+  .shipping-label .frame-left, .shipping-label .frame-right { top: 0.16in; bottom: 0.16in; width: 0.1in; text-align: center; }
+  .shipping-label .label-brand { display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 8px; flex: 0 0 0.48in; min-height: 0.48in; margin: 0 0 2px; padding: 0 4px 3px; border-bottom: 2px solid #000; }
+  .shipping-label .label-brand img { width: 0.42in; height: 0.42in; object-fit: contain; }
+  .shipping-label .label-brand-copy { display: grid; gap: 2px; }
+  .shipping-label .label-brand-copy strong { font-size: 14pt; letter-spacing: 1px; }
+  .shipping-label .label-brand-copy span { font-size: 6pt; font-weight: 700; letter-spacing: 1px; }
+  .shipping-label .label-ship-to { padding: 4px 7px; border: 2px solid #000; }
+  .shipping-label h2 { margin: 0 0 4px; padding-bottom: 3px; border-bottom: 1px solid #000; font-size: 8pt; letter-spacing: 1px; }
+  .shipping-label .label-name { display: block; font-size: 14pt; line-height: 1.1; }
+  .shipping-label .label-ship-to p { font-size: 8pt; line-height: 1.15; }
+  .shipping-label .label-phone { display: block; margin-top: 2px; font-size: 8pt; }
+  .shipping-label .label-shipping-details { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 8px; padding: 3px 2px; border-bottom: 1px solid #000; font-size: 7pt; }
+  .shipping-label .label-items { margin: 2px 0; padding: 4px 6px; border: 1px solid #000; }
+  .shipping-label .label-items-title { display: block; margin-bottom: 2px; font-size: 7pt; letter-spacing: 1px; }
+  .shipping-label .label-product { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 8px; padding: 3px 0; border-top: 1px solid #bbb; font-size: 8pt; line-height: 1.12; }
+  .shipping-label .label-product-name { min-width: 0; overflow-wrap: anywhere; }
+  .shipping-label .label-product-options { display: flex; flex-wrap: wrap; gap: 0 8px; font-size: 6.5pt; }
+  .shipping-label .label-product-quantity { white-space: nowrap; font-size: 8pt; }
+  .shipping-label .label-sender { display: grid; padding: 3px 2px; border-top: 1px solid #000; border-bottom: 1px solid #000; font-size: 6.5pt; line-height: 1.12; }
+  .shipping-label .label-sender-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .shipping-label .label-sender-heading > div:first-child { display: grid; gap: 2px; }
+  .shipping-label .label-location-qr { display: grid; justify-items: center; flex: 0 0 0.58in; gap: 1px; }
+  .shipping-label .label-location-qr svg { display: block; width: 0.5in; height: 0.5in; background: #fff; }
+  .shipping-label .label-location-qr span { font-size: 4.5pt; font-weight: 700; }
+  .shipping-label .label-order { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 3px 5px; background: #eee; font-size: 7pt; }
+  .shipping-label .label-order strong { font-size: 10pt; overflow-wrap: anywhere; text-align: right; }
+  .shipping-label .label-barcode-block { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 1px 0; }
+  .shipping-label .label-barcode { display: block; width: 3.1in; height: 0.38in; }
+  .shipping-label .label-invoice { display: flex; justify-content: space-between; gap: 6px; padding: 3px 0; border-top: 1px solid #000; font-size: 7pt; }
+  .shipping-label .label-auto { display: block; margin-top: 1px; padding-top: 2px; border-top: 1px solid #bbb; font-size: 5.5pt; line-height: 1.1; text-align: center; }
+
+  body.print-invoice-only app-invoice .invoice-front,
+  body.print-policy-only app-invoice .policy-paper {
+    break-after: auto !important;
+    page-break-after: auto !important;
+  }
+}
+.gst-registration-disabled .gst-registration-disabled-field {
+  display: none !important;
+}
+
+.sold-by-box p {
+  margin: 2px 0;
+  font-size: 8px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.sold-by-box .sold-by-name {
+  margin-top: 1px;
+  font-size: 12px;
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.sold-by-box .sold-by-tagline {
+  margin: 2px 0 4px;
+  font-size: 7px;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: 0.15px;
+}
+
+.sold-by-box .sold-by-udyam {
+  margin-bottom: 4px;
+}
+
+.sold-by-box p strong {
+  font-weight: 700;
+}

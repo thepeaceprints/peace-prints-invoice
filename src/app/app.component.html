@@ -1,0 +1,11 @@
+<ion-app>
+  <app-login *ngIf="!isLoggedIn()" (loginSuccess)="onLoginSuccess($event)"></app-login>
+
+  <ng-container *ngIf="isLoggedIn()">
+    <app-header [generated]="invoiceGenerated()" [activeSection]="activeSection()" (logout)="logout()"></app-header>
+    <app-main>
+      <app-invoice [userRole]="userRole()" [isSuperAdmin]="isSuperAdmin()" [activeUserId]="activeUserId()" (previewChange)="onInvoicePreviewChange($event)" (sectionChange)="activeSection.set($event)"></app-invoice>
+    </app-main>
+    <app-footer></app-footer>
+  </ng-container>
+</ion-app>

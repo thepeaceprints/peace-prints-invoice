@@ -1,0 +1,61 @@
+<main class="dashboard" [class.preview-mode]="generated() || quotationGenerated()">
+  <div class="product-camera-overlay no-print" [hidden]="!productCameraActive()">
+    <div class="product-camera-dialog">
+      <video #productCameraVideo playsinline autoplay muted></video>
+      <div class="product-camera-actions">
+        <ion-button type="button" fill="outline" (click)="cancelProductCamera()">Cancel</ion-button>
+        <ion-button type="button" (click)="takeProductPhoto()" aria-label="Take photo" title="Take photo"><ion-icon name="camera-outline" aria-hidden="true"></ion-icon></ion-button>
+      </div>
+    </div>
+  </div>
+  <section class="form-shell no-print" [class.sidebar-collapsed]="sidebarCollapsed()" *ngIf="!generated() && !quotationGenerated()">
+    <app-sidebar
+      [class.collapsed-host]="sidebarCollapsed()"
+      [userRole]="userRole"
+      [isSuperAdmin]="isSuperAdmin"
+      [salesSections]="userSections()"
+      [activeSection]="activeSection()"
+      [collapsed]="sidebarCollapsed()"
+      [logoPath]="logoPath"
+      (activeSectionChange)="selectSection($event)"
+      (collapsedChange)="sidebarCollapsed.set($event)"
+    ></app-sidebar>
+
+    <form [formGroup]="invoiceForm" class="invoice-form" (ngSubmit)="placeOrder()">
+      <app-dashboard-page [workspace]="workspace"></app-dashboard-page>
+
+      <app-scan-order-page [workspace]="workspace"></app-scan-order-page>
+
+      <app-invoice-list-page [workspace]="workspace"></app-invoice-list-page>
+
+      <app-user-access-page [workspace]="workspace"></app-user-access-page>
+
+      <app-quotation-list-page [workspace]="workspace"></app-quotation-list-page>
+
+      <app-sales-page [workspace]="workspace"></app-sales-page>
+
+      <app-inventory-add-page [workspace]="workspace"></app-inventory-add-page>
+
+      <app-inventory-stock-page [workspace]="workspace"></app-inventory-stock-page>
+
+      <app-drafts-page [workspace]="workspace"></app-drafts-page>
+
+      <app-pending-orders-page [workspace]="workspace"></app-pending-orders-page>
+
+      <app-invoice-create-page [workspace]="workspace"></app-invoice-create-page>
+
+      <div class="action-bar" *ngIf="activeSection() === 'invoiceCreation' || activeSection() === 'quotation'">
+        <div>
+          <span>{{ activeSection() === 'invoiceCreation' ? 'Invoice Total' : activeSection() === 'quotation' ? 'Quotation Total' : 'Current Total' }}</span>
+          <strong>{{ invoiceTotals().netTotal | currency:'INR':'symbol':'1.2-2' }}</strong>
+        </div>
+        <ion-button type="submit" *ngIf="activeSection() === 'newOrder'">Submit to Pending</ion-button>
+        <ion-button type="button" *ngIf="activeSection() === 'quotation'" (click)="generateQuotation()">Create Quotation</ion-button>
+        <ion-button type="button" *ngIf="activeSection() === 'invoiceCreation'" (click)="generateInvoice()">Create Invoice</ion-button>
+        <ion-button type="button" fill="outline" *ngIf="activeSection() !== 'newOrder' && userRole === 'admin'" (click)="startNewOrder()">New Order</ion-button>
+      </div>
+    </form>
+  </section>
+
+  <app-invoice-print-page [workspace]="workspace"></app-invoice-print-page>
+</main>

@@ -1,0 +1,226 @@
+.quotation-notes {
+  display: grid;
+  gap: 6px;
+  height: auto !important;
+  margin-top: 10px;
+  color: #333333;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.quotation-notes span {
+  display: block;
+}
+
+.quotation-notes-title {
+  margin-top: 4px;
+  font-weight: 800;
+}
+
+.quotation-bottom {
+  margin-top: 14px;
+}
+
+.quotation-summary-column {
+  display: grid;
+  align-content: start;
+  gap: 7px;
+}
+
+.quotation-delivery-box {
+  padding: 7px 8px;
+  border: 1px solid #263b36;
+  background: #ffffff;
+  font-size: 9px;
+  line-height: 1.3;
+}
+
+.quotation-delivery-box h3 {
+  margin: 0 0 4px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid #cbd5d1;
+  color: #263b36;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.quotation-delivery-box p {
+  margin: 3px 0;
+}
+
+.quotation-paper .brand-logo {
+  grid-row: 1 / span 5;
+}
+
+.quotation-paper .quotation-business-tagline {
+  color: #263b36;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.65px;
+}
+
+.quotation-paper .quotation-business-location {
+  margin-top: 1px;
+}
+
+.quotation-paper .invoice-top .product-range {
+  font-size: 7.5px;
+  letter-spacing: 0.35px;
+}
+
+.quotation-paper .invoice-meta-grid {
+  margin-bottom: 0;
+}
+
+.quotation-paper .table-wrap {
+  margin-top: 0;
+}
+
+.quotation-paper .meta-box {
+  overflow-wrap: anywhere;
+}
+
+.quotation-paper .quotation-product-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.quotation-paper .quotation-product-table th:nth-child(1),
+.quotation-paper .quotation-product-table td:nth-child(1) { width: 6%; }
+.quotation-paper .quotation-product-table th:nth-child(2),
+.quotation-paper .quotation-product-table td:nth-child(2) { width: 35%; }
+.quotation-paper .quotation-product-table th:nth-child(3),
+.quotation-paper .quotation-product-table td:nth-child(3) { width: 8%; }
+.quotation-paper .quotation-product-table th:nth-child(4),
+.quotation-paper .quotation-product-table td:nth-child(4) { width: 15%; }
+.quotation-paper .quotation-product-table th:nth-child(5),
+.quotation-paper .quotation-product-table td:nth-child(5) { width: 14%; }
+.quotation-paper .quotation-product-table th:nth-child(6),
+.quotation-paper .quotation-product-table td:nth-child(6),
+.quotation-paper .quotation-product-table th:nth-child(7),
+.quotation-paper .quotation-product-table td:nth-child(7) { width: 0; }
+.quotation-paper .quotation-product-table th:nth-child(8),
+.quotation-paper .quotation-product-table td:nth-child(8) { width: 22%; }
+
+.quotation-paper .quotation-product-table td.product-cell {
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.quotation-paper .quotation-product-table tbody tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.quotation-paper .quotation-notes {
+  gap: 9px;
+  margin-top: 6px;
+  font-size: 9px;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.quotation-paper .quotation-note-group > strong {
+  display: block;
+  color: #263b36;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.quotation-paper .quotation-note-group p {
+  margin: 3px 0 0;
+}
+
+.quotation-paper .quotation-note-group ul,
+.quotation-paper .quotation-delivery-box ul {
+  margin: 3px 0 0;
+  padding-left: 15px;
+}
+
+.quotation-paper .quotation-note-group li,
+.quotation-paper .quotation-delivery-box li {
+  margin: 2px 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.quotation-paper .quotation-owner-signature {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-top: 1px;
+  text-align: right;
+}
+
+.quotation-paper .quotation-owner-signature img {
+  display: block;
+  width: 68px;
+  height: 18px;
+  object-fit: contain;
+}
+
+.quotation-paper .quotation-owner-signature strong {
+  margin-top: 1px;
+  font-size: 7px;
+  line-height: 1;
+}
+
+.quotation-paper .quotation-summary-column {
+  gap: 8px;
+  grid-template-rows: auto minmax(0, 1fr);
+  align-content: stretch;
+}
+
+.quotation-paper .quotation-delivery-box {
+  font-size: 8.5px;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.quotation-paper .quotation-disclaimer {
+  margin-bottom: 3px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.45px;
+}
+
+.quotation-paper .follow-note {
+  margin-top: 3px;
+}
+
+.pdf-export .quotation-paper {
+  height: auto;
+  max-height: none;
+  min-height: 297mm;
+  overflow: visible;
+}
+
+.pdf-export .quotation-paper .invoice-footer {
+  position: static;
+  margin-top: 10px;
+  padding-top: 7px;
+}
+
+
+@media print {
+  .quotation-paper {
+    height: auto;
+    min-height: 297mm;
+    max-height: none;
+    overflow: visible;
+    padding-bottom: 24mm;
+  }
+
+  .quotation-paper .invoice-footer {
+    position: static;
+    margin-top: 10px;
+  }
+
+  .quotation-paper .quotation-product-table tbody tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
