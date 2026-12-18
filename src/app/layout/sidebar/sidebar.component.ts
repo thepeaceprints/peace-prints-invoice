@@ -53,7 +53,6 @@ export class SidebarComponent {
     { label: 'Invoices', icon: 'receipt-outline', section: 'invoiceList' },
     { label: 'Quotations', icon: 'reader-outline', section: 'quotationList' },
     { label: 'Pending Orders', icon: 'file-tray-full-outline', section: 'pending' },
-    { label: 'Invoice Creation', icon: 'receipt-outline', section: 'invoiceCreation' },
     { label: 'Print / Download', icon: 'download-outline', section: 'print' },
     { label: 'Sales', icon: 'bag-check-outline', section: 'sales' },
     { label: 'Add Inventory', icon: 'cube-outline', section: 'inventoryAdd' },

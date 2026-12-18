@@ -1,9 +1,30 @@
 <section class="workspace-section" *ngIf="workspace.activeSection() === 'print' && !workspace.generated()">
   <div class="section-heading">
     <span>Print / Download</span>
-    <h2>Create an invoice to unlock print and download</h2>
+    <h2>{{ workspace.completedOrders().length ? 'Select an invoice to print or download' : 'No invoices available' }}</h2>
   </div>
-  <div class="empty-state">Complete an order and create the invoice first.</div>
+  <div class="saved-table-card" *ngIf="workspace.completedOrders().length; else noInvoices">
+    <div class="saved-table-wrap">
+      <table class="saved-table">
+        <thead>
+          <tr><th>Invoice No</th><th>Order No</th><th>Customer</th><th>Date</th><th>Total</th><th>Action</th></tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let order of workspace.completedOrders(); let i = index; trackBy: workspace.trackByIndex">
+            <td>{{ order.data.invoiceNumber }}</td>
+            <td>{{ order.data.orderNumber }}</td>
+            <td>{{ order.data.customerName }}</td>
+            <td>{{ workspace.formatDate(order.data.invoiceDate) }}</td>
+            <td>{{ order.totals.netTotal | currency:'INR':'symbol':'1.2-2' }}</td>
+            <td><ion-button type="button" size="small" (click)="workspace.openInvoice(order)">Open</ion-button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <ng-template #noInvoices>
+    <div class="empty-state">Complete an order and create the invoice first.</div>
+  </ng-template>
 </section>
 
 <app-quotation-page [workspace]="workspace"></app-quotation-page>
