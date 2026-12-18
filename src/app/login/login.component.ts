@@ -24,7 +24,7 @@ export class LoginComponent {
 
   private readonly fb = inject(FormBuilder);
   private readonly validUserIds = ['thepeaceprints@gmail.com', 'thepeaceprints', 'peaceprints'];
-  private readonly validPassword = '@PunithGowda!2325';
+  private readonly validPassword = '1234';
   private readonly salesCredentialsKey = 'peacePrintsSalesCredentials';
 
   readonly logoPath = 'assets/peaceprintslogo.png';
