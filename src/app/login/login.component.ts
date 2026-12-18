@@ -80,16 +80,14 @@ export class LoginComponent {
         const savedUsers = JSON.parse(users) as { userId?: string; password?: string; role?: WorkspaceRole }[];
         return savedUsers.some((credentials) => userId === credentials.userId?.trim().toLowerCase() && password === credentials.password && (credentials.role ?? 'sales') === role);
       }
-      if (role !== 'sales') return false;
       const saved = localStorage.getItem(this.salesCredentialsKey);
       if (saved) {
         const credentials = JSON.parse(saved) as { userId?: string; password?: string };
-        return userId === credentials.userId?.trim().toLowerCase() && password === credentials.password;
+        return role === 'sales' && userId === credentials.userId?.trim().toLowerCase() && password === credentials.password;
       }
     } catch {
       return false;
     }
-
-    return this.validUserIds.includes(userId) && password === this.validPassword;
+    return false;
   }
 }
